@@ -56,7 +56,12 @@ class DatabaseModel:
         category_name TEXT NOT NULL UNIQUE COLLATE NOCASE
       );
 
-      
+      CREATE TABLE IF NOT EXISTS genres (
+        genre_id INTEGER PRIMARY KEY AUTOINCREMENT,
+        genre_name TEXT NOT NULL COLLATE NOCASE,
+        category_id INTEGER NOT NULL
+
+        UNIQUE(genre_name, category_id)
 
 
 
