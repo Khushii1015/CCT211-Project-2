@@ -40,9 +40,23 @@ class DatabaseModel:
       self.conn.execute("PRAGMA foreign_keys=ON")
 
   # Closes the connection to the databse
+  def close(self):
 
+    if self.conn is not None:
+      self.conn.close()
+      self.conn=None
 
+  # Creating the database tables
+  def create_tables(self):
 
+    self.conn.executescript("""
+
+      CREATE TABLE IF NOT EXISTS genres (
+        category_id INTEGER PRIMARY KEY AUTOINCREMENT,
+        category_name TEXT NOT NULL UNIQUE COLLATE NOCASE
+      );
+
+      
 
 
 
