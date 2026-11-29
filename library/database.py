@@ -12,3 +12,9 @@ class DatabaseModel:
     project_folder=os.path.dirname(
       os.path.dirname(os.path.abspath(__file__))
     )
+
+    # Locates the data folder
+    data_folder=os.path.join(project_folder, "data")
+
+    # Creates the data folder in case it doesn't exist at all
+    os.makedirs
