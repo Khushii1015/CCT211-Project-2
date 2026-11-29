@@ -17,4 +17,13 @@ class DatabaseModel:
     data_folder=os.path.join(project_folder, "data")
 
     # Creates the data folder in case it doesn't exist at all
-    os.makedirs
+    os.makedirs(data_folder, exist_ok=True)
+
+    # Establishes the database file location
+    self.path=os.path.join(data_folder, "library.db")
+
+    self.conn=None
+
+    self,open()
+    self.create_tables()
+
