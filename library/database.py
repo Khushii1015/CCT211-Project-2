@@ -27,3 +27,26 @@ class DatabaseModel:
     self,open()
     self.create_tables()
 
+  # Opens the connection to the database
+  def open(self):
+    if self.conn is None:
+
+      self.conn=sqlite3.connect(self.path)
+
+      # Accesses information from the database using column names
+      self.conn.row_factory=sqlite3.Row
+
+      # Enables foerign key support
+      self.conn.execute("PRAGMA foreign_keys=ON")
+
+  # Closes the connection to the databse
+
+
+
+
+
+
+
+
+
+    
