@@ -148,6 +148,15 @@ def _get_category_id(self, category):
             VALUES(?)
         """, (category,))
 
+        return cursor.lastrowid
+
+# Finds a genre or adds it if it doesn't exist
+def _get_genre_id(self, genre, category_id):
+
+     result = self.conn.execute("""
+            SELECT genre_id FROM genres
+            WHERE genre_name = ? AND category_id = ?
+        """, (genre, category_id)).fetchone()
 
 
 
