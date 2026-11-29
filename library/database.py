@@ -190,3 +190,11 @@ def _get_genre_id(self, genre, category_id):
           
         if result is not None:
             return result["author_id"]
+
+        # Adding a new author
+        cursor=self.conn.execute("""
+            INSERT INTO authors(ol_key, author_name)
+            VALUES(?, ?)
+        """, (ol_key, name))
+
+        return cursor.lastrowid
