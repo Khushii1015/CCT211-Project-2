@@ -168,5 +168,10 @@ def _get_genre_id(self, genre, category_id):
 
         return cursor.lastrowid
 
+# Finds an author or adds the author if it is necessary
+    def _get_author_id(self, author):
+
+        name=author["name"]
+        ol_key=author["ol_key"]
 
         
