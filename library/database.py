@@ -174,4 +174,19 @@ def _get_genre_id(self, genre, category_id):
         name=author["name"]
         ol_key=author["ol_key"]
 
-        
+        # Looks for the author using their Open Library key
+        if ol_key:
+            result=self.conn.execute("""
+                SELECT author_id FROM authors
+                WHERE ol_key=?
+            """, (ol_key,)).fetchone()
+
+        else:
+            # If there isn't an Open Library key, default to using the name
+            result=self.conn.execute("""
+                SELECT author_id FROM authors
+                WHERE author_name=?
+            """, (name,)).fetchone()
+          
+        if result is not None:
+            return result["author_id"]
