@@ -132,7 +132,11 @@ class DatabaseModel:
 
 self.coon.commit()
 
+# Finds a category or adds it if it doesn't exist
+def _get_category_id(self, category):
 
+    result=self.conn.execute("""
+    
 
 
 
