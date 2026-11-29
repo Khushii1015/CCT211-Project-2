@@ -140,8 +140,13 @@ def _get_category_id(self, category):
         WHERE category_name=?
         """, (category,)).fetchone()
 
+        if result is not None:
+            return result["category_id"]
 
-
+        cursor=self.conn.execute("""
+            INSERT INTO categories(category_name)
+            VALUES(?)
+        """, (category,))
 
 
 
