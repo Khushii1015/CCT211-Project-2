@@ -68,11 +68,68 @@ class DatabaseModel:
       );
       
       CREATE TABLE IF NOT EXISTS authors (
-        author_id INTEGER PRIMARY KEY AUTHOINCREMENT
-        ol_key TEXT UNIQUE
+        author_id INTEGER PRIMARY KEY AUTHOINCREMENT,
+        ol_key TEXT UNIQUE,
         author_name TEXT NOT NULL COLLATE NOCASE
     );
     
+      CREATE TABLE IF NOT EXISTS subjects (
+      subject_id INTEGER PRIMARY KEY AUTOINCREMENT,
+      subject_name TEXT NOT NULL UNIQUE COLLATE NOCASE
+    );
+
+    CREATE TABLE IF NOT EXISTS books (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      ol_work_key TEXT UNIQUE,
+      isbn TEXT UNIQUE, 
+      title TEXT NOT NULL,
+      year INTEGER,
+      cover_id INTEGER,
+      copies INTEGER NOT NULL CHECK(copies>0),
+      available INTEGER NOT NULL,
+      shelf_location TEXT,
+
+      category_id INTEGER NOT NULL,
+      genre_id INTEGER NOT NULL,
+
+      CHECK(available>=0),
+      CHECK(available<=copies),
+
+      FOREIGN KEY(category_id)
+        REFERENCES categories(category_id)
+
+      FOREIGN KEY(gener_id)
+        REFERENCES genres(genre_id)
+    );
+
+    CREATE TABLE IF NOT EXISTS book_authors (
+      book_id INTEGER NOT NULL,
+      author_id INTEGER NOT NULL,
+
+      PRIMARY KEY(book_id, author_id),
+
+      FOREIGN KEY(book_id)
+          REFERENCES books(id) ON DELETE CASCADE,
+
+      FOREIGN KEY(author_id)
+          REFERENCES authors(author_id)
+    );
+
+    CREATE TABLE IF NOT EXISTS book_subjects (
+      book_id INTEGER NOT NULL, 
+      subject_id INTEGER NOT NULL,
+
+      PRIMARY KEY(book_id, subject_id)
+
+      
 
 
-    
+
+
+
+
+
+
+
+
+        
