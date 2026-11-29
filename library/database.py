@@ -51,7 +51,7 @@ class DatabaseModel:
 
     self.conn.executescript("""
 
-      CREATE TABLE IF NOT EXISTS genres (
+      CREATE TABLE IF NOT EXISTS categories (
         category_id INTEGER PRIMARY KEY AUTOINCREMENT,
         category_name TEXT NOT NULL UNIQUE COLLATE NOCASE
       );
@@ -67,8 +67,12 @@ class DatabaseModel:
             REFERENCES categories(categories_id)
       );
       
-
-
+      CREATE TABLE IF NOT EXISTS authors (
+        author_id INTEGER PRIMARY KEY AUTHOINCREMENT
+        ol_key TEXT UNIQUE
+        author_name TEXT NOT NULL COLLATE NOCASE
+    );
+    
 
 
     
