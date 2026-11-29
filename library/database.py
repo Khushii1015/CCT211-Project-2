@@ -138,7 +138,7 @@ def _get_category_id(self, category):
     result=self.conn.execute("""
         SELECT category_id FROM categories
         WHERE category_name=?
-        
+        """, (category,)).fetchone()
 
 
 
