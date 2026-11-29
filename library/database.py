@@ -119,9 +119,18 @@ class DatabaseModel:
       book_id INTEGER NOT NULL, 
       subject_id INTEGER NOT NULL,
 
-      PRIMARY KEY(book_id, subject_id)
+      PRIMARY KEY(book_id, subject_id),
 
-      
+      FOREIGN KEY(book_id)
+          REFERENCES books(id) ON DELETE CASCADE, 
+          
+      FOREIGN KEY(subject_id)
+          REFERENCES subjects(subject_id)
+    );
+
+""")
+
+self.coon.commit()
 
 
 
