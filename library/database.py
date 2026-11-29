@@ -153,12 +153,20 @@ def _get_category_id(self, category):
 # Finds a genre or adds it if it doesn't exist
 def _get_genre_id(self, genre, category_id):
 
-     result = self.conn.execute("""
+     result=self.conn.execute("""
             SELECT genre_id FROM genres
-            WHERE genre_name = ? AND category_id = ?
+            WHERE genre_name=? AND category_id=?
         """, (genre, category_id)).fetchone()
 
+        if result is not None:
+          return result["genre_id:]
 
+        cursor=self.conn.execute("""
+            INSERT INTO genres(genre_name, category_id)
+            VALUES(?, ?)
+        """, (genre, category_id))
+
+        return cursor.lastrowid
 
 
         
