@@ -63,7 +63,10 @@ class DatabaseModel:
 
         UNIQUE(genre_name, category_id)
 
-
+        FOREIGN KEY(category_id)
+            REFERENCES categories(categories_id)
+      );
+      
 
 
 
