@@ -10,3 +10,5 @@ class DatabaseModel:
 
     #Locates the main project folder
     project_folder=os.path.dirname(
+      os.path.dirname(os.path.abspath(__file__))
+    )
