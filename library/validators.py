@@ -25,3 +25,23 @@ def validate_book(book):
     for author in book["authors"]:
         if not isinstance(author, dict):
             raise ValueError("Author information must be provided correctly.")
+
+        name=str(author.get("name")or"").strip()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
