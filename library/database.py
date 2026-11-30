@@ -279,7 +279,9 @@ def _get_genre_id(self, genre, category_id):
                 # Saving all the changes
                 self.conn.commit()
 
+                return book_id
 
+            except sqlite3.IntegrityError as error
 
 
 
