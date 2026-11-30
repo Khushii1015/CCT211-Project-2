@@ -18,5 +18,8 @@ def validate_book(book):
     if not str(book["title"]).strip():
         raise ValueError("Book title cannot be empty.")
 
-
+    # Checking the authors
+    if not isinstance(book["authors"], list) or len(book["authors"])==0:
+        raise ValueError("At least one author is required.")
+    clean_authors=[]
 
