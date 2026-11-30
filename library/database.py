@@ -569,7 +569,15 @@ def _get_genre_id(self, genre, category_id):
                 genres.genre_name
                 COUNT(books.id) AS total
 
+            FROM genres
 
+            LEFT JOIN books
+                ON genres.genre_id=books.genre_id
+
+            GROUP BY genres.genre_id
+
+            ORDER BY genres.genre_name
+        """)
 
 
 
