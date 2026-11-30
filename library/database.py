@@ -483,6 +483,15 @@ def _get_genre_id(self, genre, category_id):
 
             cursor.execute("""
                 UPDATE books
+                SET
+                    copies=?,
+                    available=?,
+                    category_id=?,
+                    genre_id=?,
+
+                WHERE id=?
+        
+    
 
 
 
