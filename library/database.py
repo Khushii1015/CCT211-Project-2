@@ -390,7 +390,16 @@ def _get_genre_id(self, genre, category_id):
 
     # Searching for the books
     def search_books(self, text, field, category=None, genre=None):
-      
+        # Only allows these particular search ares
+        search_fields={
+          "id": "books.id",
+            "ol_work_key": "books.ol_work_key",
+            "isbn": "books.isbn",
+            "title": "books.title",
+            "year": "books.year",
+            "author": "authors.author_name",
+            "subject": "subjects.subject_name",
+        }
 
 
 
