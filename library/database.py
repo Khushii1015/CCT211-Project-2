@@ -287,6 +287,8 @@ def _get_genre_id(self, genre, category_id):
                 raise ValueError(
                   "The ISBN or Open Library work key already exists, "
                   "or the book information conflicts with the database."
-                ) from error
+                )from error
 
-
+          except Exception:
+              self.conn.rollback()
+              raise
