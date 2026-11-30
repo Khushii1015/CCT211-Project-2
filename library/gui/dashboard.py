@@ -5,7 +5,7 @@ from tkinter import ttk
 class Dashboard:
     """Main catalogue window of the Library Inventory Screener."""
 
-    def __init__(self, root): # build the main window
+    def __init__(self, root):  # build the main window
         self.root = root
         self.root.title("Library Inventory Screener")
         self.root.geometry("1000x600")
@@ -14,3 +14,62 @@ class Dashboard:
         # holds the search bar, table and buttons added later
         self.main_frame = ttk.Frame(self.root, padding=10)
         self.main_frame.pack(fill="both", expand=True)
+
+        self.build_search_bar()
+
+    def build_search_bar(self):  # search box, filters and buttons
+        self.search_text = tk.StringVar()
+        self.search_field = tk.StringVar(value="Title")
+        self.category_filter = tk.StringVar(value="All")
+        self.genre_filter = tk.StringVar(value="All")
+
+        self.search_frame = ttk.Frame(self.main_frame)
+        self.search_frame.pack(fill="x", pady=(0, 10))
+
+        ttk.Label(self.search_frame, text="Search:").grid(
+            row=0, column=0, padx=5)
+
+        search_entry = ttk.Entry(
+            self.search_frame, textvariable=self.search_text)
+        search_entry.grid(row=0, column=1, padx=5, sticky="ew")
+        search_entry.bind("<Return>", self.search)
+
+        ttk.Combobox(
+            self.search_frame, textvariable=self.search_field,
+            values=["Title", "Author", "ISBN"], state="readonly",
+            width=8).grid(row=0, column=2, padx=5)
+
+        ttk.Label(self.search_frame, text="Category:").grid(
+            row=0, column=3, padx=5)
+        ttk.Combobox(
+            self.search_frame, textvariable=self.category_filter,
+            values=["All", "Academic", "Non-academic"], state="readonly",
+            width=12).grid(row=0, column=4, padx=5)
+
+        # placeholder genres until get_genres() is ready
+        ttk.Label(self.search_frame, text="Genre:").grid(
+            row=0, column=5, padx=5)
+        ttk.Combobox(
+            self.search_frame, textvariable=self.genre_filter,
+            values=["All", "Fiction", "Science", "History", "Biography"],
+            state="readonly", width=10).grid(row=0, column=6, padx=5)
+
+        ttk.Button(self.search_frame, text="Search",
+                   command=self.search).grid(row=0, column=7, padx=5)
+        ttk.Button(self.search_frame, text="Clear",
+                   command=self.clear_search).grid(row=0, column=8, padx=5)
+
+        # only the search box gets extra width
+        self.search_frame.columnconfigure(1, weight=1)
+
+    def clear_search(self):  # reset all search inputs
+        self.search_text.set("")
+        self.search_field.set("Title")
+        self.category_filter.set("All")
+        self.genre_filter.set("All")
+
+    def search(self, event=None):  # print inputs for now
+        print("Search:", self.search_text.get())
+        print("Field:", self.search_field.get())
+        print("Category:", self.category_filter.get())
+        print("Genre:", self.genre_filter.get())
