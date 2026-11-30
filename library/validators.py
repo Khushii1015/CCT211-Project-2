@@ -9,3 +9,11 @@ def validate_book(book):
           "copies",
           "available",
     ]
+
+    for field in required fields:
+        if field not in book or book[field] is None:
+            raise ValueError(field.replace("_", " ").title() + " is required.")
+
+
+
+
