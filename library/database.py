@@ -470,7 +470,12 @@ def _get_genre_id(self, genre, category_id):
         category, genre,
     ):
 
-      
+      # Checking the book information before updating
+      copies, available, category, genre=(
+          validate_book_update(
+              copies, available, category, genre)
+      )
+
 
 
 
