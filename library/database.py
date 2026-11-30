@@ -578,7 +578,10 @@ def _get_genre_id(self, genre, category_id):
 
             ORDER BY genres.genre_name
         """)
-
+        results=cursor.fetchall()
+        count={}
+        for result in results:
+            counts[result["genre_name"]]=result["total"]
 
 
 
