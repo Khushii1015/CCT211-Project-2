@@ -217,6 +217,16 @@ def _get_genre_id(self, genre, category_id):
 
         return cursor.lastrowid
 
+      # Adds a new book
+      def add_book(self, book):
+
+          # Checks the information of the book
+          book=validate_book(book)
+
+          try:
+
+            # Finds or adds the category
+            category_id=self.get_category_id(book["category"[)
 
 
 
