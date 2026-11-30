@@ -1,6 +1,18 @@
 import tkinter as tk
 from tkinter import ttk
 
+# (column id, heading text) for the catalogue table
+COLUMNS = (
+    ("title", "Title"),
+    ("authors", "Author(s)"),
+    ("year", "Year"),
+    ("isbn", "ISBN"),
+    ("category", "Category"),
+    ("genre", "Genre"),
+    ("copies", "Copies"),
+    ("available", "Available"),
+)
+
 
 class Dashboard:
     """Main catalogue window of the Library Inventory Screener."""
@@ -16,6 +28,7 @@ class Dashboard:
         self.main_frame.pack(fill="both", expand=True)
 
         self.build_search_bar()
+        self.build_table()
 
     def build_search_bar(self):  # search box, filters and buttons
         self.search_text = tk.StringVar()
@@ -62,6 +75,30 @@ class Dashboard:
 
         # only the search box gets extra width
         self.search_frame.columnconfigure(1, weight=1)
+
+    def build_table(self):  # catalogue table with scrollbar
+        table_frame = ttk.Frame(self.main_frame)
+        table_frame.pack(fill="both", expand=True)
+
+        self.tree = ttk.Treeview(
+            table_frame, columns=[col_id for col_id, _ in COLUMNS],
+            show="headings", selectmode="browse")
+
+        for col_id, heading in COLUMNS:
+            self.tree.heading(col_id, text=heading)
+            if col_id == "title":
+                self.tree.column(col_id, width=250)
+            elif col_id in ("year", "copies", "available"):
+                self.tree.column(col_id, width=70, anchor="center")
+            else:
+                self.tree.column(col_id, width=120)
+
+        scrollbar = ttk.Scrollbar(
+            table_frame, orient="vertical", command=self.tree.yview)
+        self.tree.configure(yscrollcommand=scrollbar.set)
+
+        self.tree.pack(side="left", fill="both", expand=True)
+        scrollbar.pack(side="right", fill="y")
 
     def clear_search(self):  # reset all search inputs
         self.search_text.set("")
