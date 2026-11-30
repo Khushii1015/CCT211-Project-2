@@ -350,7 +350,9 @@ def _get_genre_id(self, genre, category_id):
         for author in authors:
             book["authors"].append(dict(author))
 
-
+        # Fetches the subjects of the book from the database 
+        cursor.execute("""
+            SELECT subjects.subject_name
 
 
 
