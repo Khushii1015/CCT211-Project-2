@@ -67,10 +67,42 @@ class Dashboard:
         self.main_frame = ttk.Frame(self.root, padding=10)
         self.main_frame.pack(fill="both", expand=True)
 
+        self.build_menu_bar()
         self.build_search_bar()
         self.build_buttons()  # before the table so buttons stay visible
         self.build_table()
-        self.refresh_table(SAMPLE_BOOKS)
+        self.reload_books()
+
+    def build_menu_bar(self):  # Books, View and File menus
+        menu_frame = ttk.Frame(self.main_frame)
+        menu_frame.pack(fill="x", pady=(0, 5))
+
+        books_button = ttk.Menubutton(menu_frame, text="Books")
+        books_menu = tk.Menu(books_button, tearoff=0)
+        books_button["menu"] = books_menu
+        books_menu.add_command(label="Add Book", command=self.add_book)
+        books_menu.add_command(label="Edit", command=self.edit_book)
+        books_menu.add_command(label="Delete", command=self.delete_book)
+        books_menu.add_command(label="View Details",
+                               command=self.view_details)
+
+        view_button = ttk.Menubutton(menu_frame, text="View")
+        view_menu = tk.Menu(view_button, tearoff=0)
+        view_button["menu"] = view_menu
+        view_menu.add_command(label="Refresh", command=self.reload_books)
+        view_menu.add_command(label="Statistics", command=self.show_stats)
+
+        file_button = ttk.Menubutton(menu_frame, text="File")
+        file_menu = tk.Menu(file_button, tearoff=0)
+        file_button["menu"] = file_menu
+        file_menu.add_command(label="Export to CSV",
+                              command=self.export_csv)
+        file_menu.add_separator()
+        file_menu.add_command(label="Quit", command=self.root.destroy)
+
+        books_button.pack(side="left")
+        view_button.pack(side="left")
+        file_button.pack(side="left")
 
     def build_search_bar(self):  # search box, filters and buttons
         self.search_text = tk.StringVar()
@@ -156,6 +188,9 @@ class Dashboard:
         ttk.Button(button_frame, text="View Details",
                    command=self.view_details).pack(side="left", padx=5)
 
+    def reload_books(self):  # will use get_all_books() later
+        self.refresh_table(SAMPLE_BOOKS)
+
     def refresh_table(self, books):  # reload rows from a book list
         self.tree.delete(*self.tree.get_children())
         for book in books:
@@ -205,3 +240,10 @@ class Dashboard:
         if book_id is None:
             return
         messagebox.showinfo("View Details", f"View book {book_id}")
+
+    def show_stats(self):  # placeholder until the stats window is ready
+        messagebox.showinfo("Statistics",
+                            "The statistics window is coming.")
+
+    def export_csv(self):  # placeholder until export is ready
+        messagebox.showinfo("Export to CSV", "Export is coming.")
