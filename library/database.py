@@ -380,3 +380,10 @@ def _get_genre_id(self, genre, category_id):
           SELECT id FROM books
           ORDER BY title
       """)
+      results=cursor.fetchall()
+      books=[]
+
+      for result in results:
+            book=self.get_book(result["id"])
+            books.append(book)
+        return books
