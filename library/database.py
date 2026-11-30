@@ -525,3 +525,6 @@ def _get_genre_id(self, genre, category_id):
         results=cursor.fetchall()
         categories=[]
 
+        for result in results:
+            categories.append(result["category_name"])
+        return categories
