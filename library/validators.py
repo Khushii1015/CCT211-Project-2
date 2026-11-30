@@ -40,7 +40,9 @@ def validate_book(book):
             "name": name
         })
 
-
+    # Checking the book subjects
+    subjects=book.get("subjects", [])
+    if not isinstance(subjects, list):
 
 
 
