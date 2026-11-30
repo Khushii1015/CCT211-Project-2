@@ -13,6 +13,46 @@ COLUMNS = (
     ("available", "Available"),
 )
 
+# temporary sample data until the database is ready
+SAMPLE_BOOKS = [
+    {
+        "id": 1,
+        "title": "After the Funeral",
+        "authors": [{"ol_key": "OL0001A", "name": "Agatha Christie"}],
+        "year": 1953,
+        "isbn": "9780000000011",
+        "category": "Non-academic",
+        "genre": "Mystery",
+        "copies": 3,
+        "available": 2,
+    },
+    {
+        "id": 2,
+        "title": "Third Girl",
+        "authors": [{"ol_key": "OL0001A", "name": "Agatha Christie"}],
+        "year": 1966,
+        "isbn": "9780000000028",
+        "category": "Non-academic",
+        "genre": "Mystery",
+        "copies": 2,
+        "available": 2,
+    },
+    {
+        "id": 3,
+        "title": "Introduction to Algorithms",
+        "authors": [
+            {"ol_key": "OL0002A", "name": "Thomas H. Cormen"},
+            {"ol_key": "OL0003A", "name": "Charles E. Leiserson"},
+        ],
+        "year": 2009,
+        "isbn": "9780000000035",
+        "category": "Academic",
+        "genre": "Computer Science",
+        "copies": 4,
+        "available": 1,
+    },
+]
+
 
 class Dashboard:
     """Main catalogue window of the Library Inventory Screener."""
@@ -29,6 +69,7 @@ class Dashboard:
 
         self.build_search_bar()
         self.build_table()
+        self.refresh_table(SAMPLE_BOOKS)
 
     def build_search_bar(self):  # search box, filters and buttons
         self.search_text = tk.StringVar()
@@ -100,6 +141,15 @@ class Dashboard:
         # pack the scrollbar first so it never gets squeezed out
         scrollbar.pack(side="right", fill="y")
         self.tree.pack(side="left", fill="both", expand=True)
+
+    def refresh_table(self, books):  # reload rows from a book list
+        self.tree.delete(*self.tree.get_children())
+        for book in books:
+            authors = ", ".join(a["name"] for a in book["authors"])
+            self.tree.insert("", "end", iid=str(book["id"]), values=(
+                book["title"], authors, book["year"], book["isbn"],
+                book["category"], book["genre"], book["copies"],
+                book["available"]))
 
     def clear_search(self):  # reset all search inputs
         self.search_text.set("")
