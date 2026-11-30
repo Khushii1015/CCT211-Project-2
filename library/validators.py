@@ -51,7 +51,11 @@ def validate_book(book):
         subject=str(subject).strip()
         if subject and subject not in clean_subjects:
             clean_subjects.append(subject)
-            
+
+    # Checking based on the genre and category
+    category=str(book["category"]).strip()
+    genre=str(book["genre"]).strip()
+    
 
 
 
