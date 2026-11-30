@@ -514,6 +514,8 @@ def _get_genre_id(self, genre, category_id):
         self.conn.commit()
         return cursor.rowcount > 0
 
-
+  # Included to retrieve all of the categories
+    def get_categories(self):
+        cursor=self.conn.cursor()
 
 
