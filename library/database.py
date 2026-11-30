@@ -207,6 +207,16 @@ def _get_genre_id(self, genre, category_id):
             WHERE subject_name=?
         """, (subject,)).fetchone()
 
+        if result is not None:
+            return result["subject_id"]
+
+        cursor=self.conn.execute("""
+            INSERT INTO subjects(subject_name)
+            VALUES(?)
+        """, (subject,))
+
+        return cursor.lastrowid
+
 
 
 
