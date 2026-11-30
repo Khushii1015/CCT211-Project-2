@@ -367,6 +367,9 @@ def _get_genre_id(self, genre, category_id):
         subjects=cursor.fetchfall()
         book["subjects"]=[]
 
+        for subject in subjects:
+          book["subjects"].append(subject["subject_name"])
 
+        return book
 
 
