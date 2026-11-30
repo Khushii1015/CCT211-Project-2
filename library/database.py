@@ -236,8 +236,19 @@ def _get_genre_id(self, genre, category_id):
             # Adds the main book record
             cursor=self.conn.cursor()
 
-
-
+            cursor.execute("""
+                INSERT INTO books (
+                    ol_work_key,
+                    isbn,
+                    title,
+                    year,
+                    cover_id,
+                    copies,
+                    available,
+                    shelf_location,
+                    category_id,
+                    genre_id
+                )
 
 
 
