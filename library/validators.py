@@ -22,4 +22,6 @@ def validate_book(book):
     if not isinstance(book["authors"], list) or len(book["authors"])==0:
         raise ValueError("At least one author is required.")
     clean_authors=[]
-
+    for author in book["authors"]:
+        if not isinstance(author, dict):
+            raise ValueError("Author information must be provided correctly.")
