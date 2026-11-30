@@ -553,7 +553,7 @@ def _get_genre_id(self, genre, category_id):
                 FROM genres
                 ORDER BY genre_name
             """)
-
+        results=cursor.fetchall()
 
 
 
