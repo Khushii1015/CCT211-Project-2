@@ -292,3 +292,16 @@ def _get_genre_id(self, genre, category_id):
           except Exception:
               self.conn.rollback()
               raise
+
+  # Eseentially retrieves one book using its ID
+    def get_book(self, book_id):
+
+        cursor=self.conn.cursor()
+
+        cursor.execute("""
+            SELECT
+                books.id,
+                books.ol_work_key,
+                books.isbn,
+                books.title,
+                books.year,
