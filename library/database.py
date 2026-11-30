@@ -464,6 +464,13 @@ def _get_genre_id(self, genre, category_id):
             books.append(book)
         return books
 
+    # Updating a present/existing book
+    def update_book(
+        self, book_id, copies, available,
+        category, genre,
+    ):
+
+      
 
 
 
