@@ -504,7 +504,15 @@ def _get_genre_id(self, genre, category_id):
           self.conn.rollback()
           raise
 
-
+  # Deleting a book
+    def delete_book(self, book_id):
+        cursor=self.conn.cursor()
+        cursor.execute("""
+            DELETE FROM books
+            WHERE id=?
+        """, (book_id,))
+        self.conn.commit()
+        return cursor.rowcount > 0
 
 
 
