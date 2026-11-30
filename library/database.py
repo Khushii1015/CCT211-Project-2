@@ -478,8 +478,11 @@ def _get_genre_id(self, genre, category_id):
       try:
         # Finding or adding the category and genre
             category_id=self._get_category_id(category)
+            genre_id=self._get_genre_id(genre, category_id)
+            cursor=self.conn.cursor()
 
-
+            cursor.execute("""
+                UPDATE books
 
 
 
