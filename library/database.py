@@ -427,7 +427,13 @@ def _get_genre_id(self, genre, category_id):
 
             WHERE 1=1
         """
+        values=[]
 
+        # Searches by the selected area
+        if text:
+            if field=="id" or field=="year:
+                try:
+                  text=int(text)
 
 
 
