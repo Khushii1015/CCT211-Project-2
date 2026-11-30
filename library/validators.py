@@ -55,8 +55,19 @@ def validate_book(book):
     # Checking based on the genre and category
     category=str(book["category"]).strip()
     genre=str(book["genre"]).strip()
-    
 
+    if not category:
+        raise ValueError("Category cannot be empty.")
+    if not genre:
+        raise ValueError("Genre cannot be empty.")
+
+    # Checking the number of book copies
+    try:
+        copies=int(book["copies"])
+        available=int(book["available"])
+    except (ValueError, TypeError):
+        raise ValueError("Copues must be at least 1.")
+        
 
 
 
