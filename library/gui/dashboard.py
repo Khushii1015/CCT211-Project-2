@@ -51,8 +51,9 @@ class Dashboard:
             row=0, column=5, padx=5)
         ttk.Combobox(
             self.search_frame, textvariable=self.genre_filter,
-            values=["All", "Fiction", "Science", "History", "Biography"],
-            state="readonly", width=10).grid(row=0, column=6, padx=5)
+            values=["All", "Fiction", "Computer Science", "Mystery",
+                    "Biography"],
+            state="readonly", width=16).grid(row=0, column=6, padx=5)
 
         ttk.Button(self.search_frame, text="Search",
                    command=self.search).grid(row=0, column=7, padx=5)
