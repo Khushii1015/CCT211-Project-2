@@ -498,7 +498,11 @@ def _get_genre_id(self, genre, category_id):
               book_id
           ))
           self.conn.commit()
-    
+          return cursor.rowcount>0
+
+
+
+
 
 
 
