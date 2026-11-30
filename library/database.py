@@ -228,6 +228,13 @@ def _get_genre_id(self, genre, category_id):
             # Finds or adds the category
             category_id=self.get_category_id(book["category"[)
 
+            # Locates or adds the genre
+            genre_id=self._get_genre_id(
+              book["genre"], category_id
+            )
+
+            # Adds the main book record
+            cursor=self.conn.cursor()
 
 
 
