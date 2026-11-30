@@ -106,4 +106,10 @@ def validate_book(book):
         except (ValueError, TypeError):
             raise ValueError("Cover ID must be a whole number.")
 
-
+    # Returning the cleaned book information
+    clean_book={
+        "id": book.get("id"),
+        "ol_work_key": ol_work_key,
+        "isbn": isbn,
+        "title": str(book["title"]).strip(),
+        "year": year,
