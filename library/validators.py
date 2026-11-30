@@ -10,7 +10,7 @@ def validate_book(book):
           "available",
     ]
 
-    for field in required fields:
+    for field in required_fields:
         if field not in book or book[field] is None:
             raise ValueError(field.replace("_", " ").title() + " is required.")
 
@@ -36,7 +36,7 @@ def validate_book(book):
             ol_key=str(ol_key).strip()
 
         clean_authors.append({
-            "ol_key": ol_key
+            "ol_key": ol_key,
             "name": name
         })
 
@@ -66,12 +66,12 @@ def validate_book(book):
         copies=int(book["copies"])
         available=int(book["available"])
     except (ValueError, TypeError):
-        raise ValueError("Copues and availability must be whole numbers.")
+        raise ValueError("Copies and availability must be whole numbers.")
 
     if copies<1:
         raise ValueError("Copies must be at least 1.")
     if available<0 or available>copies:
-        raise ValueError("Available copies must be betweeen 0 and total copies.")
+        raise ValueError("Available copies must be between 0 and total copies.")
         
     # Checking the book publication year
     year=book.get("year")
@@ -83,7 +83,7 @@ def validate_book(book):
         except (ValueError, TypeError):
             raise ValueError("Publication year must be a whole number.")
         if year<1:
-            raise ValueError("Publication year must be a positivie number.")
+            raise ValueError("Publication year must be a positive number.")
             
     # Checking the ISBN of the book(s)
     isbn=str(book.get("isbn") or"").strip()
@@ -144,6 +144,8 @@ def validate_book_update(copies, available, category, genre):
         raise ValueError("Category cannot be empty.")
     if not genre:
         raise ValueError("Genre cannot be empty.")
+
+    return copies, available, category, genre
 
    
 
