@@ -73,7 +73,12 @@ def validate_book(book):
     if available<0 or available>copies:
         raise ValueError("Available copies must be betweeen 0 and total copies.")
         
-
+    # Checking the book publication year
+    year=book.get("year")
+    if year=="":
+        year=None
+    if year is not None:
+        try:year=int(year)
 
 
 
