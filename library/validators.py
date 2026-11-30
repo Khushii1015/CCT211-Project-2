@@ -97,6 +97,13 @@ def validate_book(book):
 
     # Checking the cover ID of the book
     cover_id=book.get("cover_id")
+    if cover_id=="":
+        cover_id=None
 
+    if cover_id is not None:
+        try:
+            cover_id=int(cover_id)
+        except (ValueError, TypeError):
+            raise ValueError("Cover ID must be a whole number.")
 
 
