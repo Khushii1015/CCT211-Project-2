@@ -113,3 +113,12 @@ def validate_book(book):
         "isbn": isbn,
         "title": str(book["title"]).strip(),
         "year": year,
+        "authors": clean_authors,
+        "subjects": clean_subjects,
+        "cover_id": cover_id,
+        "category": category,
+        "genre": genre,
+        "copies": copies,
+        "available": available,
+    }
+    return clean_book
