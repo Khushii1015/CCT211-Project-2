@@ -517,5 +517,11 @@ def _get_genre_id(self, genre, category_id):
   # Included to retrieve all of the categories
     def get_categories(self):
         cursor=self.conn.cursor()
-
+        cursor.execute("""
+            SELECT category_name
+            FROM categories
+            ORDER BY category_name
+        """)
+        results=cursor.fetchall()
+        categories=[]
 
