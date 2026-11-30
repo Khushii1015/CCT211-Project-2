@@ -132,6 +132,12 @@ def validate_book_update(copies, available, category, genre):
     except (ValueError, TypeError):
         raise ValueError("Copies and availablity must be whole numbers.")
 
+    if copies<1:
+        raise ValueError("Copies must be at least 1.")
+    if available<0 or available>copies:
+        raise ValueError("Available copies must be between 0 and total copies.")
+
+
 
 
 
