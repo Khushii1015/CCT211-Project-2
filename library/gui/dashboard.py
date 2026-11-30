@@ -97,8 +97,9 @@ class Dashboard:
             table_frame, orient="vertical", command=self.tree.yview)
         self.tree.configure(yscrollcommand=scrollbar.set)
 
-        self.tree.pack(side="left", fill="both", expand=True)
+        # pack the scrollbar first so it never gets squeezed out
         scrollbar.pack(side="right", fill="y")
+        self.tree.pack(side="left", fill="both", expand=True)
 
     def clear_search(self):  # reset all search inputs
         self.search_text.set("")
