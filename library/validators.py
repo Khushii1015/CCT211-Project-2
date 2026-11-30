@@ -43,7 +43,13 @@ def validate_book(book):
     # Checking the book subjects
     subjects=book.get("subjects", [])
     if not isinstance(subjects, list):
+        raise ValueError("Subjects must be provided as a list.")
 
+    clean_subjects=[]
+
+    for subject in subjects:
+        subject=str(subject).strip()
+        
 
 
 
