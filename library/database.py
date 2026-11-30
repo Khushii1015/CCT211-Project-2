@@ -361,6 +361,11 @@ def _get_genre_id(self, genre, category_id):
 
             WHERE book subjects.book_id=?
 
+            ORDER BY subjects.subject_name
+
+        """, (book_id,))
+        subjects=cursor.fetchfall()
+        book["subjects"]=[]
 
 
 
