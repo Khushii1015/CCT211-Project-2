@@ -322,7 +322,12 @@ def _get_genre_id(self, genre, category_id):
             WHERE books.id=?
 
         """, (book_id,))
+        result=cursor.fetchone()
 
+        if result is None:
+            return None
+
+        book=dict(result)
 
 
 
