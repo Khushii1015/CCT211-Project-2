@@ -434,6 +434,18 @@ def _get_genre_id(self, genre, category_id):
             if field=="id" or field=="year:
                 try:
                   text=int(text)
+                except (ValueError, TypeError):
+                    return []
+
+                query+=" AND " + search_fields[field]+" = ?"
+                values.append(text)
+
+
+
+
+
+
+
 
 
 
