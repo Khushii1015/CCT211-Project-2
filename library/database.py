@@ -305,3 +305,18 @@ def _get_genre_id(self, genre, category_id):
                 books.isbn,
                 books.title,
                 books.year,
+                books.cover_id,
+                books.copies,
+                books.available,
+                categories.category_name AS category,
+                genres.genre_name AS genre
+
+
+
+
+
+
+
+
+
+
