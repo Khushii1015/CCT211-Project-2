@@ -329,6 +329,22 @@ def _get_genre_id(self, genre, category_id):
 
         book=dict(result)
 
+        # Getting the authors connected to the book
+        cursor.execute("""
+            SELECT authors.ol_key, authors.author_name AS name
+
+            FROM authors
+
+            JOIN book_authors
+                ON authors.author_id = book_authors.author_id
+
+            WHERE book_authors.book_id=?
+
+            ORDER BY authors.author_name
+
+        """, (book_id,))
+
+
 
 
 
