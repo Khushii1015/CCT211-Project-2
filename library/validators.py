@@ -122,3 +122,5 @@ def validate_book(book):
         "available": available,
     }
     return clean_book
+    
+# Checking to ensure whether book information has been updated
