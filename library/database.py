@@ -589,7 +589,17 @@ def _get_genre_id(self, genre, category_id):
     cursor=self.conn.cursor()
     cursor.execute("""
         SELECT
-            
+            categories.category_name,
+                COUNT(books.id) AS total
+            FROM categories
+
+            LEFT JOIN books
+                ON categories.category_id=books.category_id
+
+            GROUP BY categories.category_id
+
+            ORDER BY categories.category_name
+        """)      
 
 
 
