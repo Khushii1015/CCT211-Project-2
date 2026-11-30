@@ -263,6 +263,15 @@ def _get_genre_id(self, genre, category_id):
                 genre_id
             ))
 
+            # Gets the ID of the new book added
+            book_id=cursor.lastrowid
+
+            # Correlates the book to its author
+            for author in book["authors"]:
+
+                author_id=self.get_author_id(author)
+
+                self.conn.execute("""
 
 
 
