@@ -1,5 +1,5 @@
 import tkinter as tk
-from tkinter import ttk
+from tkinter import messagebox, ttk
 
 # (column id, heading text) for the catalogue table
 COLUMNS = (
@@ -68,6 +68,7 @@ class Dashboard:
         self.main_frame.pack(fill="both", expand=True)
 
         self.build_search_bar()
+        self.build_buttons()  # before the table so buttons stay visible
         self.build_table()
         self.refresh_table(SAMPLE_BOOKS)
 
@@ -142,6 +143,19 @@ class Dashboard:
         scrollbar.pack(side="right", fill="y")
         self.tree.pack(side="left", fill="both", expand=True)
 
+    def build_buttons(self):  # action buttons below the table
+        button_frame = ttk.Frame(self.main_frame)
+        button_frame.pack(side="bottom", fill="x", pady=(10, 0))
+
+        ttk.Button(button_frame, text="Add Book",
+                   command=self.add_book).pack(side="left", padx=5)
+        ttk.Button(button_frame, text="Edit",
+                   command=self.edit_book).pack(side="left", padx=5)
+        ttk.Button(button_frame, text="Delete",
+                   command=self.delete_book).pack(side="left", padx=5)
+        ttk.Button(button_frame, text="View Details",
+                   command=self.view_details).pack(side="left", padx=5)
+
     def refresh_table(self, books):  # reload rows from a book list
         self.tree.delete(*self.tree.get_children())
         for book in books:
@@ -162,3 +176,32 @@ class Dashboard:
         print("Field:", self.search_field.get())
         print("Category:", self.category_filter.get())
         print("Genre:", self.genre_filter.get())
+
+    def get_selected_id(self):  # selected book id, or None
+        selected = self.tree.selection()
+        if not selected:
+            messagebox.showwarning("No selection",
+                                   "Please select a book first.")
+            return None
+        return int(selected[0])
+
+    def add_book(self):  # placeholder until the Add window is ready
+        messagebox.showinfo("Add Book", "The Add Book window is coming.")
+
+    def edit_book(self):  # placeholder: show the selected id
+        book_id = self.get_selected_id()
+        if book_id is None:
+            return
+        messagebox.showinfo("Edit", f"Edit book {book_id}")
+
+    def delete_book(self):  # placeholder: show the selected id
+        book_id = self.get_selected_id()
+        if book_id is None:
+            return
+        messagebox.showinfo("Delete", f"Delete book {book_id}")
+
+    def view_details(self):  # placeholder: show the selected id
+        book_id = self.get_selected_id()
+        if book_id is None:
+            return
+        messagebox.showinfo("View Details", f"View book {book_id}")
