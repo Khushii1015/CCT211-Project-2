@@ -387,3 +387,17 @@ def _get_genre_id(self, genre, category_id):
             book=self.get_book(result["id"])
             books.append(book)
         return books
+
+    # Searching for the books
+    def search_books(self, text, field, category=None, genre=None):
+      
+
+
+
+
+
+
+
+
+
+
