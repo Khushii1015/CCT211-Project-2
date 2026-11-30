@@ -66,7 +66,12 @@ def validate_book(book):
         copies=int(book["copies"])
         available=int(book["available"])
     except (ValueError, TypeError):
-        raise ValueError("Copues must be at least 1.")
+        raise ValueError("Copues and availability must be whole numbers.")
+
+    if copies<1:
+        raise ValueError("Copies must be at least 1.")
+    if available<0 or available>copies:
+        raise ValueError("Available copies must be betweeen 0 and total copies.")
         
 
 
