@@ -448,6 +448,10 @@ def _get_genre_id(self, genre, category_id):
             query+=" AND categories.category_name = ?"
             values.append(category)
 
+        # Filtering by genre
+        if genre:
+            query+=" AND genres.genre_name = ?"
+            values.append(genre)
 
 
 
