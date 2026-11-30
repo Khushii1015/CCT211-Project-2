@@ -35,7 +35,10 @@ def validate_book(book):
         if ol_key:
             ol_key=str(ol_key).strip()
 
-
+        clean_authors.append({
+            "ol_key": ol_key
+            "name": name
+        })
 
 
 
