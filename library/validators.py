@@ -85,7 +85,7 @@ def validate_book(book):
         if year<1:
             raise ValueError("Publication year must be a positivie number.")
             
-
+    # Checking the ISBN of the book(s)
 
 
 
