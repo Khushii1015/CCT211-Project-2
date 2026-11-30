@@ -282,6 +282,11 @@ def _get_genre_id(self, genre, category_id):
                 return book_id
 
             except sqlite3.IntegrityError as error
+                self.conn.roolback()
 
+                raise ValueError(
+                  "The ISBN or Open Library work key already exists, "
+                  "or the book information conflicts with the database."
+                ) from error
 
 
