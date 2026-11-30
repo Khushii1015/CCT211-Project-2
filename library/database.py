@@ -24,7 +24,7 @@ class DatabaseModel:
 
     self.conn=None
 
-    self,open()
+    self.open()
     self.create_tables()
 
   # Opens the connection to the database
@@ -64,11 +64,11 @@ class DatabaseModel:
         UNIQUE(genre_name, category_id)
 
         FOREIGN KEY(category_id)
-            REFERENCES categories(categories_id)
+            REFERENCES categories(category_id)
       );
       
       CREATE TABLE IF NOT EXISTS authors (
-        author_id INTEGER PRIMARY KEY AUTHOINCREMENT,
+        author_id INTEGER PRIMARY KEY AUTOINCREMENT,
         ol_key TEXT UNIQUE,
         author_name TEXT NOT NULL COLLATE NOCASE
     );
@@ -98,7 +98,7 @@ class DatabaseModel:
       FOREIGN KEY(category_id)
         REFERENCES categories(category_id)
 
-      FOREIGN KEY(gener_id)
+      FOREIGN KEY(genre_id)
         REFERENCES genres(genre_id)
     );
 
@@ -130,7 +130,7 @@ class DatabaseModel:
 
 """)
 
-self.coon.commit()
+self.conn.commit()
 
 # Finds a category or adds it if it doesn't exist
 def _get_category_id(self, category):
@@ -226,7 +226,7 @@ def _get_genre_id(self, genre, category_id):
           try:
 
             # Finds or adds the category
-            category_id=self.get_category_id(book["category"[)
+            category_id=self._get_category_id(book["category"[)
 
             # Locates or adds the genre
             genre_id=self._get_genre_id(
