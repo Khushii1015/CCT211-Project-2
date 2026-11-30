@@ -137,6 +137,14 @@ def validate_book_update(copies, available, category, genre):
     if available<0 or available>copies:
         raise ValueError("Available copies must be between 0 and total copies.")
 
+    # Checking the book category and genre
+    category=str(category or "").strip()
+    genre=str(genre or "").strip()
+    if not category:
+        raise ValueError("Category cannot be empty.")
+    if not genre:
+        raise ValueError("Genre cannot be empty.")
+
 
 
 
