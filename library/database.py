@@ -354,7 +354,12 @@ def _get_genre_id(self, genre, category_id):
         cursor.execute("""
             SELECT subjects.subject_name
 
+            FROM subjects
 
+            JOIN book_sucjects
+                ON subjects.subject_id=book_subjects.subject_id
+
+            WHERE book subjects.book_id=?
 
 
 
