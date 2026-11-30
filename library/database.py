@@ -372,4 +372,11 @@ def _get_genre_id(self, genre, category_id):
 
         return book
 
+    # Retrieves all of the books
+    def get_all_books(self):
+      cursor=self.conn.cursor()
 
+      cursor.execute("""
+          SELECT id FROM books
+          ORDER BY title
+      """)
