@@ -546,7 +546,13 @@ def _get_genre_id(self, genre, category_id):
                 ORDER BY genres.genre_name
 
             """, (category,))
+        else:
 
+            cursor.execute("""
+                SELECT DISTINCT genre_name
+                FROM genres
+                ORDER BY genre_name
+            """)
 
 
 
