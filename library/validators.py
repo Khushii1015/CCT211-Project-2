@@ -28,6 +28,12 @@ def validate_book(book):
 
         name=str(author.get("name")or"").strip()
 
+        if not name:
+            raise ValueError("Every author must have a name.")
+
+        ol_key=author.get("ol_key")
+        if ol_key:
+            ol_key=str(ol_key).strip()
 
 
 
