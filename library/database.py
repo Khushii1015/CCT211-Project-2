@@ -400,8 +400,8 @@ def _get_genre_id(self, genre, category_id):
             "author": "authors.author_name",
             "subject": "subjects.subject_name",
         }
-
-
+        if field not in search_fields:
+            raise ValueError("Invalid search area.")
 
 
 
