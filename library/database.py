@@ -408,7 +408,7 @@ def _get_genre_id(self, genre, category_id):
 
             FROM books
             JOIN categories
-                ON books.category_id =categories.category_id
+                ON books.category_id=categories.category_id
 
             JOIN genres
                 ON books.genre_id=genres.genre_id
@@ -416,7 +416,17 @@ def _get_genre_id(self, genre, category_id):
             LEFT JOIN book_authors
                 ON books.id=book_authors.book_id
 
+            LEFT JOIN authors
+                ON book_authors.author_id=authors.author_id
 
+            LEFT JOIN book_subjects
+                ON books.id=book_subjects.book_id
+
+            LEFT JOIN subjects
+                ON book_subjects.subject_id=subjects.subject_id
+
+            WHERE 1=1
+        """
 
 
 
