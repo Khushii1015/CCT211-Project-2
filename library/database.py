@@ -582,7 +582,7 @@ def _get_genre_id(self, genre, category_id):
         count={}
         for result in results:
             counts[result["genre_name"]]=result["total"]
-
+        return counts
 
 
 
