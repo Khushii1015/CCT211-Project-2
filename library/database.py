@@ -564,7 +564,10 @@ def _get_genre_id(self, genre, category_id):
     # Counting the books based on genre
     def count_by_genre(self):
         cursor=self.conn.cursor()
-
+        cursor.execute("""
+            SELECT
+                genres.genre_name
+                COUNT(books.id) AS total
 
 
 
