@@ -49,8 +49,9 @@ def validate_book(book):
 
     for subject in subjects:
         subject=str(subject).strip()
-        
-
+        if subject and subject not in clean_subjects:
+            clean_subjects.append(subject)
+            
 
 
 
