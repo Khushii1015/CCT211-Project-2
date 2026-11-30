@@ -14,6 +14,9 @@ def validate_book(book):
         if field not in book or book[field] is None:
             raise ValueError(field.replace("_", " ").title() + " is required.")
 
+    # Checking the title of the book
+    if not str(book["title"]).strip():
+        raise ValueError("Book title cannot be empty.")
 
 
 
