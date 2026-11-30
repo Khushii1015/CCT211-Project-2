@@ -600,6 +600,8 @@ def _get_genre_id(self, genre, category_id):
 
             ORDER BY categories.category_name
         """)      
+        results=cursor.fetchall()
+        counts={}
 
 
 
