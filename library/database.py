@@ -403,6 +403,18 @@ def _get_genre_id(self, genre, category_id):
         if field not in search_fields:
             raise ValueError("Invalid search area.")
 
+        query="""
+            SELECT DISTINCT books.id
+
+            FROM books
+            JOIN categories
+                ON books.category_id =categories.category_id
+
+            JOIN genres
+                ON books.genre_id=genres.genre_id
+
+            LEFT JOIN book_authors
+                ON books.id=book_authors.book_id
 
 
 
