@@ -125,7 +125,12 @@ def validate_book(book):
     
 # Checking to ensure whether book information has been updated
 def validate_book_update(copies, available, category, genre):
-    # Checking out 
+    # Examining the number of copies for the book(s)
+    try:
+        copies=int(copies)
+        available=int(available)
+    except (ValueError, TypeError):
+        raise ValueError("Copies and availablity must be whole numbers.")
 
 
 
