@@ -311,6 +311,18 @@ def _get_genre_id(self, genre, category_id):
                 categories.category_name AS category,
                 genres.genre_name AS genre
 
+            FROM books
+
+            JOIN categories
+                ON books.category_id=categories.category_id
+
+            JOIN genres
+                ON books.genre_id=genres.genre_id
+
+            WHERE books.id=?
+
+        """, (book_id,))
+
 
 
 
