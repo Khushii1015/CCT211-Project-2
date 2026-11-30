@@ -276,8 +276,8 @@ def _get_genre_id(self, genre, category_id):
                     VALUES(?, ?)
                 """, (book_id, author_id))
 
-
-
+                # Saving all the changes
+                self.conn.commit()
 
 
 
