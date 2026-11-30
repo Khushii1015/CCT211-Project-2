@@ -439,7 +439,9 @@ def _get_genre_id(self, genre, category_id):
 
                 query+=" AND " + search_fields[field]+" = ?"
                 values.append(text)
-
+            else:
+                query+=" AND "+search_fields[field]+" LIKE ?"
+                values.append("%" + text.strip() + "%")
 
 
 
