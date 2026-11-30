@@ -272,6 +272,9 @@ def _get_genre_id(self, genre, category_id):
                 author_id=self.get_author_id(author)
 
                 self.conn.execute("""
+                    INSERT INTO book_authors(book_id, author_id)
+                    VALUES(?, ?)
+                """, (book_id, author_id))
 
 
 
