@@ -528,3 +528,19 @@ def _get_genre_id(self, genre, category_id):
         for result in results:
             categories.append(result["category_name"])
         return categories
+
+    # Retrieving and returning a sorted list that contains genre names, and may be filtered based on category
+    def get_genres(self, category=None):
+        cursor=self.conn.cursor()
+        if category:
+            cursor.execute("""
+                SELECT genres.genre_name
+
+                FROM genres
+
+
+
+
+
+
+
