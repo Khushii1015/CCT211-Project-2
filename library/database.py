@@ -198,3 +198,26 @@ def _get_genre_id(self, genre, category_id):
         """, (ol_key, name))
 
         return cursor.lastrowid
+      
+    # Finds a book subject or instead adds it if it's necessary
+    def _get_subject_id(self, subject):
+
+        result=self.conn.execute("""
+            SELECT subject_id FROM subjects
+            WHERE subject_name=?
+        """, (subject,)).fetchone()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
