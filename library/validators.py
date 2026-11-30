@@ -124,3 +124,19 @@ def validate_book(book):
     return clean_book
     
 # Checking to ensure whether book information has been updated
+def validate_book_update(copies, available, category, genre):
+    # Checking out 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
