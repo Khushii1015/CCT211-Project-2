@@ -78,9 +78,13 @@ def validate_book(book):
     if year=="":
         year=None
     if year is not None:
-        try:year=int(year)
-
-
+        try:
+            year=int(year)
+        except (ValueError, TypeError):
+            raise ValueError("Publication year must be a whole number.")
+        if year<1:
+            raise ValueError("Publication year must be a positivie number.")
+            
 
 
 
