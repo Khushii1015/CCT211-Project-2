@@ -453,6 +453,16 @@ def _get_genre_id(self, genre, category_id):
             query+=" AND genres.genre_name = ?"
             values.append(genre)
 
+        query+=" ORDER BY books.title"
+        cursor=self.conn.cursor()
+        cursor.execute(query, values)
+        results=cursor.fetchall()
+
+        books=[]
+        for result in results:
+            book=self.get_book(result["id"])
+            books.append(book)
+        return books
 
 
 
