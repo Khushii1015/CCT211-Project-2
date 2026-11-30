@@ -86,8 +86,12 @@ def validate_book(book):
             raise ValueError("Publication year must be a positivie number.")
             
     # Checking the ISBN of the book(s)
+    isbn=str(book.get("isbn") or"").strip()
+    if isbn=="":
+        isbn=None
 
-
+    # Checking the Open Library work key
+    ol_work_key=str(book.get("ol_work_key") or"").strip()
 
 
 
