@@ -538,7 +538,14 @@ def _get_genre_id(self, genre, category_id):
 
                 FROM genres
 
+                JOIN categories
+                    ON genres.category_id=categories.category_id
 
+                WHERE categories.category_name=?
+
+                ORDER BY genres.genre_name
+
+            """, (category,))
 
 
 
