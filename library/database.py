@@ -245,11 +245,23 @@ def _get_genre_id(self, genre, category_id):
                     cover_id,
                     copies,
                     available,
-                    shelf_location,
                     category_id,
                     genre_id
                 )
 
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+
+            """, (
+                book["ol_work_key"],
+                book["isbn"],
+                book["title"],
+                book["year"],
+                book["cover_id"],
+                book["copies"],
+                book["available"],
+                category_id,
+                genre_id
+            ))
 
 
 
