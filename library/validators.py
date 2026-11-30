@@ -92,7 +92,11 @@ def validate_book(book):
 
     # Checking the Open Library work key
     ol_work_key=str(book.get("ol_work_key") or"").strip()
+    if ol_work_key=="":
+        ol_work_key=None
 
+    # Checking the cover ID of the book
+    cover_id=book.get("cover_id")
 
 
 
