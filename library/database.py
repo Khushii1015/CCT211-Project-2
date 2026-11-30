@@ -343,7 +343,12 @@ def _get_genre_id(self, genre, category_id):
             ORDER BY authors.author_name
 
         """, (book_id,))
+        authors=cursor.fetchall()
 
+        book["authors"]=[]
+
+        for author in authors:
+            book["authors"].append(dict(author))
 
 
 
