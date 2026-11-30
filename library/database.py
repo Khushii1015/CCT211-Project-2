@@ -475,7 +475,9 @@ def _get_genre_id(self, genre, category_id):
           validate_book_update(
               copies, available, category, genre)
       )
-
+      try:
+        # Finding or adding the category and genre
+            category_id=self._get_category_id(category)
 
 
 
