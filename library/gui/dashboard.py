@@ -71,8 +71,9 @@ class Dashboard:
         self.main_frame = ttk.Frame(self.root, padding=10)
         self.main_frame.pack(fill="both", expand=True)
 
-        # stands in for the database until it's connected
-        self.books = list(SAMPLE_BOOKS)
+        # stands in for the database until it's connected;
+        # copy each book too, so edits never change SAMPLE_BOOKS
+        self.books = [dict(book) for book in SAMPLE_BOOKS]
         self.sort_column = None  # column currently sorted by
         self.sort_reverse = False  # True when sorted descending
 
