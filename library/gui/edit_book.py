@@ -1,5 +1,5 @@
 import tkinter as tk
-from tkinter import ttk
+from tkinter import messagebox, ttk
 
 CATEGORIES = ["Academic", "Non-academic"]
 # placeholder genres until get_genres() is ready
@@ -21,6 +21,7 @@ class EditBookWindow:
         self.build_info_section()
         self.build_library_section()
         self.build_buttons()
+        self.window.bind("<Return>", self.save)
 
     def build_info_section(self):  # locked fields from Open Library
         frame = ttk.LabelFrame(self.window, text="From Open Library",
@@ -84,8 +85,36 @@ class EditBookWindow:
 
         frame.columnconfigure(1, weight=1)
 
-    def build_buttons(self):  # Cancel button for now
+    def build_buttons(self):  # Save and Cancel buttons
         frame = ttk.Frame(self.window)
         frame.pack(fill="x", padx=10, pady=(5, 10))
         ttk.Button(frame, text="Cancel",
                    command=self.window.destroy).pack(side="right")
+        ttk.Button(frame, text="Save",
+                   command=self.save).pack(side="right", padx=5)
+
+    def validate(self):  # return an error message, or None if valid
+        try:
+            copies = int(self.copies_var.get())
+            available = int(self.available_var.get())
+        except ValueError:
+            return "Copies and Available must be whole numbers."
+        if copies < 0:
+            return "Copies can't be negative."
+        if available < 0 or available > copies:
+            return "Available must be between 0 and the number of copies."
+        return None
+
+    def save(self, event=None):  # validate, update the book, refresh
+        error = self.validate()
+        if error:
+            messagebox.showerror("Invalid input", error, parent=self.window)
+            return
+        # these lines become update_book() later
+        self.book["category"] = self.category_var.get()
+        self.book["genre"] = self.genre_var.get()
+        self.book["copies"] = int(self.copies_var.get())
+        self.book["available"] = int(self.available_var.get())
+        self.book["shelf_location"] = self.shelf_var.get().strip()
+        self.on_save()
+        self.window.destroy()
