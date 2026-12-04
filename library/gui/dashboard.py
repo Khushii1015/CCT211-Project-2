@@ -68,6 +68,9 @@ class Dashboard:
         self.main_frame = ttk.Frame(self.root, padding=10)
         self.main_frame.pack(fill="both", expand=True)
 
+        # stands in for the database until it's connected
+        self.books = list(SAMPLE_BOOKS)
+
         self.build_menu_bar()
         self.build_search_bar()
         self.build_buttons()  # before the table so buttons stay visible
@@ -190,7 +193,7 @@ class Dashboard:
                    command=self.view_details).pack(side="left", padx=5)
 
     def reload_books(self):  # will use get_all_books() later
-        self.refresh_table(SAMPLE_BOOKS)
+        self.refresh_table(self.books)
 
     def refresh_table(self, books):  # reload rows from a book list
         self.tree.delete(*self.tree.get_children())
@@ -230,11 +233,14 @@ class Dashboard:
             return
         messagebox.showinfo("Edit", f"Edit book {book_id}")
 
-    def delete_book(self):  # placeholder: show the selected id
+    def delete_book(self):  # confirm, then remove the selected book
         book_id = self.get_selected_id()
         if book_id is None:
             return
-        messagebox.showinfo("Delete", f"Delete book {book_id}")
+        title = self.tree.item(str(book_id))["values"][0]
+        if messagebox.askyesno("Delete", f"Delete '{title}'?"):
+            self.books = [b for b in self.books if b["id"] != book_id]
+            self.reload_books()
 
     def view_details(self):  # placeholder: show the selected id
         book_id = self.get_selected_id()
