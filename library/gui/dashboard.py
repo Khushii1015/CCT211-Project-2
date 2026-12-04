@@ -62,6 +62,7 @@ class Dashboard:
         self.root.title("Library Inventory Screener")
         self.root.geometry("1000x600")
         self.root.minsize(800, 500)
+        self.root.protocol("WM_DELETE_WINDOW", self.quit_app)
 
         # holds the search bar, table and buttons added later
         self.main_frame = ttk.Frame(self.root, padding=10)
@@ -98,7 +99,7 @@ class Dashboard:
         file_menu.add_command(label="Export to CSV",
                               command=self.export_csv)
         file_menu.add_separator()
-        file_menu.add_command(label="Quit", command=self.root.destroy)
+        file_menu.add_command(label="Quit", command=self.quit_app)
 
         books_button.pack(side="left")
         view_button.pack(side="left")
@@ -247,3 +248,8 @@ class Dashboard:
 
     def export_csv(self):  # placeholder until export is ready
         messagebox.showinfo("Export to CSV", "Export is coming.")
+
+    def quit_app(self):  # ask before closing the app
+        if messagebox.askokcancel("Quit",
+                                  "Close the Library Inventory Screener?"):
+            self.root.destroy()
