@@ -1,6 +1,8 @@
 import tkinter as tk
 from tkinter import messagebox, ttk
 
+from library.gui.edit_book import CATEGORIES, GENRES, EditBookWindow
+
 # (column id, heading text) for the catalogue table
 COLUMNS = (
     ("title", "Title"),
@@ -138,17 +140,15 @@ class Dashboard:
             row=0, column=3, padx=5)
         ttk.Combobox(
             self.search_frame, textvariable=self.category_filter,
-            values=["All", "Academic", "Non-academic"], state="readonly",
+            values=["All"] + CATEGORIES, state="readonly",
             width=12).grid(row=0, column=4, padx=5)
 
-        # placeholder genres until get_genres() is ready
         ttk.Label(self.search_frame, text="Genre:").grid(
             row=0, column=5, padx=5)
         ttk.Combobox(
             self.search_frame, textvariable=self.genre_filter,
-            values=["All", "Fiction", "Computer Science", "Mystery",
-                    "Biography"],
-            state="readonly", width=16).grid(row=0, column=6, padx=5)
+            values=["All"] + GENRES, state="readonly",
+            width=16).grid(row=0, column=6, padx=5)
 
         ttk.Button(self.search_frame, text="Search",
                    command=self.search).grid(row=0, column=7, padx=5)
@@ -252,11 +252,14 @@ class Dashboard:
     def add_book(self):  # placeholder until the Add window is ready
         messagebox.showinfo("Add Book", "The Add Book window is coming.")
 
-    def edit_book(self):  # placeholder: show the selected id
+    def edit_book(self):  # open the Edit window for the selected book
         book_id = self.get_selected_id()
         if book_id is None:
             return
-        messagebox.showinfo("Edit", f"Edit book {book_id}")
+        book = next(b for b in self.books if b["id"] == book_id)
+        # keep a reference so the window's variables aren't deleted
+        self.edit_window = EditBookWindow(self.root, book,
+                                          self.reload_books)
 
     def delete_book(self):  # confirm, then remove the selected book
         book_id = self.get_selected_id()
