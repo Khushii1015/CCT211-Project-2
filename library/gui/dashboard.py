@@ -70,6 +70,8 @@ class Dashboard:
 
         # stands in for the database until it's connected
         self.books = list(SAMPLE_BOOKS)
+        self.sort_column = None  # column currently sorted by
+        self.sort_reverse = False  # True when sorted descending
 
         self.build_menu_bar()
         self.build_search_bar()
@@ -163,7 +165,8 @@ class Dashboard:
             show="headings", selectmode="browse")
 
         for col_id, heading in COLUMNS:
-            self.tree.heading(col_id, text=heading)
+            self.tree.heading(col_id, text=heading,
+                              command=lambda c=col_id: self.sort_by(c))
             if col_id == "title":
                 self.tree.column(col_id, width=250)
             elif col_id in ("year", "copies", "available"):
@@ -198,11 +201,24 @@ class Dashboard:
     def refresh_table(self, books):  # reload rows from a book list
         self.tree.delete(*self.tree.get_children())
         for book in books:
-            authors = ", ".join(a["name"] for a in book["authors"])
-            self.tree.insert("", "end", iid=str(book["id"]), values=(
-                book["title"], authors, book["year"], book["isbn"],
+            self.tree.insert("", "end", iid=str(book["id"]),
+                             values=self.book_values(book))
+
+    def book_values(self, book):  # row values in column order
+        authors = ", ".join(a["name"] for a in book["authors"])
+        return (book["title"], authors, book["year"], book["isbn"],
                 book["category"], book["genre"], book["copies"],
-                book["available"]))
+                book["available"])
+
+    def sort_by(self, col_id):  # sort by a column, toggling direction
+        reverse = col_id == self.sort_column and not self.sort_reverse
+        self.sort_column = col_id
+        self.sort_reverse = reverse
+        index = [c for c, _ in COLUMNS].index(col_id)
+        self.books = sorted(self.books,
+                            key=lambda b: self.book_values(b)[index],
+                            reverse=reverse)
+        self.reload_books()
 
     def clear_search(self):  # reset all search inputs
         self.search_text.set("")
