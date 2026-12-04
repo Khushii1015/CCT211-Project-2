@@ -12,6 +12,7 @@ COLUMNS = (
     ("copies", "Copies"),
     ("available", "Available"),
 )
+COLUMN_IDS = [col_id for col_id, _ in COLUMNS]
 
 # temporary sample data until the database is ready
 SAMPLE_BOOKS = [
@@ -161,7 +162,7 @@ class Dashboard:
         table_frame.pack(fill="both", expand=True)
 
         self.tree = ttk.Treeview(
-            table_frame, columns=[col_id for col_id, _ in COLUMNS],
+            table_frame, columns=COLUMN_IDS,
             show="headings", selectmode="browse")
 
         for col_id, heading in COLUMNS:
@@ -214,7 +215,7 @@ class Dashboard:
         reverse = col_id == self.sort_column and not self.sort_reverse
         self.sort_column = col_id
         self.sort_reverse = reverse
-        index = [c for c, _ in COLUMNS].index(col_id)
+        index = COLUMN_IDS.index(col_id)
         self.books = sorted(self.books,
                             key=lambda b: self.book_values(b)[index],
                             reverse=reverse)
