@@ -76,6 +76,7 @@ class Dashboard:
 
         self.build_menu_bar()
         self.build_search_bar()
+        self.build_status_bar()  # before the buttons so it sits below them
         self.build_buttons()  # before the table so buttons stay visible
         self.build_table()
         self.reload_books()
@@ -183,6 +184,11 @@ class Dashboard:
         scrollbar.pack(side="right", fill="y")
         self.tree.pack(side="left", fill="both", expand=True)
 
+    def build_status_bar(self):  # book count at the bottom of the window
+        self.status_text = tk.StringVar()
+        ttk.Label(self.main_frame, textvariable=self.status_text,
+                  anchor="w").pack(side="bottom", fill="x", pady=(5, 0))
+
     def build_buttons(self):  # action buttons below the table
         button_frame = ttk.Frame(self.main_frame)
         button_frame.pack(side="bottom", fill="x", pady=(10, 0))
@@ -204,6 +210,8 @@ class Dashboard:
         for book in books:
             self.tree.insert("", "end", iid=str(book["id"]),
                              values=self.book_values(book))
+        count = len(books)
+        self.status_text.set(f"{count} book{'' if count == 1 else 's'}")
 
     def book_values(self, book):  # row values in column order
         authors = ", ".join(a["name"] for a in book["authors"])
