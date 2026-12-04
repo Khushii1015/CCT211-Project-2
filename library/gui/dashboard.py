@@ -1,5 +1,6 @@
+import csv
 import tkinter as tk
-from tkinter import messagebox, ttk
+from tkinter import filedialog, messagebox, ttk
 
 from library.gui.edit_book import CATEGORIES, GENRES, EditBookWindow
 
@@ -281,8 +282,24 @@ class Dashboard:
         messagebox.showinfo("Statistics",
                             "The statistics window is coming.")
 
-    def export_csv(self):  # placeholder until export is ready
-        messagebox.showinfo("Export to CSV", "Export is coming.")
+    def export_csv(self):  # save every book to a CSV file
+        path = filedialog.asksaveasfilename(
+            title="Export to CSV", defaultextension=".csv",
+            filetypes=[("CSV files", "*.csv"), ("All files", "*.*")])
+        if not path:
+            return
+        try:
+            with open(path, "w", newline="", encoding="utf-8") as file:
+                writer = csv.writer(file)
+                writer.writerow([heading for _, heading in COLUMNS])
+                for book in self.books:
+                    writer.writerow(self.book_values(book))
+        except OSError as error:
+            messagebox.showerror("Export failed", str(error))
+            return
+        count = len(self.books)
+        messagebox.showinfo("Export to CSV", f"Exported {count} "
+                            f"book{'' if count == 1 else 's'} to {path}")
 
     def quit_app(self):  # ask before closing the app
         if messagebox.askokcancel("Quit",
