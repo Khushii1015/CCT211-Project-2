@@ -369,7 +369,7 @@ class DatabaseModel:
             JOIN book_subjects
                 ON subjects.subject_id=book_subjects.subject_id
 
-            WHERE book subjects.book_id=?
+            WHERE book_subjects.book_id=?
 
             ORDER BY subjects.subject_name
 
@@ -487,28 +487,28 @@ class DatabaseModel:
       )
       try:
         # Finding or adding the category and genre
-            category_id=self._get_category_id(category)
-            genre_id=self._get_genre_id(genre, category_id)
-            cursor=self.conn.cursor()
+          category_id=self._get_category_id(category)
+          genre_id=self._get_genre_id(genre, category_id)
+          cursor=self.conn.cursor()
 
-            cursor.execute("""
-                UPDATE books
-                SET
-                    copies=?,
-                    available=?,
-                    category_id=?,
-                    genre_id=?
+          cursor.execute("""
+              UPDATE books
+              SET
+                  copies=?,
+                  available=?,
+                  category_id=?,
+                  genre_id=?
 
-                WHERE id=?
-          """, (
-              copies,
-              available,
-              category_id,
-              genre_id,
-              book_id
-          ))
-          self.conn.commit()
-          return cursor.rowcount>0
+              WHERE id=?
+        """, (
+            copies,
+            available,
+            category_id,
+            genre_id,
+            book_id
+        ))
+        self.conn.commit()
+        return cursor.rowcount>0
 
       except Exception:
           self.conn.rollback()
@@ -596,24 +596,24 @@ class DatabaseModel:
 
   # Counting the books based on category
   def count_by_category(self):
-    cursor=self.conn.cursor()
-    cursor.execute("""
-        SELECT
-            categories.category_name,
-            COUNT(books.id) AS total
-        FROM categories
+      cursor=self.conn.cursor()
+      cursor.execute("""
+          SELECT
+              categories.category_name,
+              COUNT(books.id) AS total
+          FROM categories
 
-        LEFT JOIN books
-            ON categories.category_id=books.category_id
+          LEFT JOIN books
+              ON categories.category_id=books.category_id
 
-        GROUP BY categories.category_id
+          GROUP BY categories.category_id
 
-        ORDER BY categories.category_name
-    """)      
-    results=cursor.fetchall()
-    counts={}
-    for result in results:
-        counts[result["category_name"]]=result["total"]
-    return counts
+          ORDER BY categories.category_name
+      """)      
+      results=cursor.fetchall()
+      counts={}
+      for result in results:
+          counts[result["category_name"]]=result["total"]
+      return counts
 
 
