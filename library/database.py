@@ -200,8 +200,8 @@ class DatabaseModel:
 
         return cursor.lastrowid
       
-    # Finds a book subject or instead adds it if it's necessary
-    def _get_subject_id(self, subject):
+  # Finds a book subject or instead adds it if it's necessary
+  def _get_subject_id(self, subject):
 
         result=self.conn.execute("""
             SELECT subject_id FROM subjects
@@ -218,8 +218,8 @@ class DatabaseModel:
 
         return cursor.lastrowid
 
-    # Adds a new book
-    def add_book(self, book):
+  # Adds a new book
+  def add_book(self, book):
 
           # Checks the information of the book
           book=validate_book(book)
