@@ -21,7 +21,7 @@ class AddBookWindow(tk.Toplevel):
     self.create_widgets()
 
   def create_widgets(self):
-    search_framce = tk.Frame(self)
+    search_frame = tk.Frame(self)
     search_frame.pack(padx=10, pady=10)
 
     tk.Radiobutton(search_frame, text="Title", variable=self.search_field, value="title").grid(row=0, column=0)
