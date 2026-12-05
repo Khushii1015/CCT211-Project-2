@@ -31,7 +31,7 @@ def create_widgets(self):
   tk.Button(search_frame, text="Search", command=self.search).grid(row=1, column=2, padx=5)
 
   results_frame = tk.Frame(self)
-  results_frame.pack(fill="both", expand=True, padx=10, pady=10
+  results_frame.pack(fill="both", expand=True, padx=10, pady=10)
   self.table = ttk.Treeview(results_frame, columns=("author", "year"), selectmode="browse", height=6)
   self.table.heading("#0", text="Title")
   self.table.heading("author", text="Author")
