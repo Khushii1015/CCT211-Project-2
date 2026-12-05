@@ -277,27 +277,27 @@ class DatabaseModel:
                     VALUES(?, ?)
                 """, (book_id, author_id))
 
-                # Connects the book to its subjects
-                for subject in book["subjects"]:
+            # Connects the book to its subjects
+            for subject in book["subjects"]:
 
-                    subject_id = self._get_subject_id(subject)
+                subject_id=self._get_subject_id(subject)
 
-                    self.conn.execute("""
-                        INSERT INTO book_subjects(book_id, subject_id)
-                        VALUES(?, ?)
-                    """, (book_id, subject_id))
-                # Saving all the changes
-                self.conn.commit()
+                self.conn.execute("""
+                    INSERT INTO book_subjects(book_id, subject_id)
+                    VALUES(?, ?)
+              """, (book_id, subject_id))
+            # Saving all the changes
+            self.conn.commit()
 
-                return book_id
+            return book_id
 
             except sqlite3.IntegrityError as error
-                self.conn.roolback()
+                self.conn.rollback()
 
                 raise ValueError(
                   "The ISBN or Open Library work key already exists, "
                   "or the book information conflicts with the database."
-                ) from error
+                ) from error,
 
           except Exception:
               self.conn.rollback()
