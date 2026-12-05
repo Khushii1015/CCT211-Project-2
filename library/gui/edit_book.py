@@ -60,28 +60,23 @@ class EditBookWindow:
         self.shelf_var = tk.StringVar(
             value=self.book.get("shelf_location", ""))
 
-        ttk.Label(frame, text="Category:").grid(
-            row=0, column=0, sticky="w", padx=5, pady=2)
-        ttk.Combobox(frame, textvariable=self.category_var,
-                     values=CATEGORIES, state="readonly").grid(
-            row=0, column=1, sticky="ew", padx=5, pady=2)
-
-        ttk.Label(frame, text="Genre:").grid(
-            row=1, column=0, sticky="w", padx=5, pady=2)
-        ttk.Combobox(frame, textvariable=self.genre_var,
-                     values=GENRES, state="readonly").grid(
-            row=1, column=1, sticky="ew", padx=5, pady=2)
-
-        entries = [
-            ("Copies:", self.copies_var),
-            ("Available:", self.available_var),
-            ("Shelf location:", self.shelf_var),
+        # (label, variable, dropdown values or None for a text box)
+        fields = [
+            ("Category:", self.category_var, CATEGORIES),
+            ("Genre:", self.genre_var, GENRES),
+            ("Copies:", self.copies_var, None),
+            ("Available:", self.available_var, None),
+            ("Shelf location:", self.shelf_var, None),
         ]
-        for row, (label, var) in enumerate(entries, start=2):
+        for row, (label, var, values) in enumerate(fields):
             ttk.Label(frame, text=label).grid(
                 row=row, column=0, sticky="w", padx=5, pady=2)
-            ttk.Entry(frame, textvariable=var).grid(
-                row=row, column=1, sticky="ew", padx=5, pady=2)
+            if values:
+                widget = ttk.Combobox(frame, textvariable=var,
+                                      values=values, state="readonly")
+            else:
+                widget = ttk.Entry(frame, textvariable=var)
+            widget.grid(row=row, column=1, sticky="ew", padx=5, pady=2)
 
         frame.columnconfigure(1, weight=1)
 
