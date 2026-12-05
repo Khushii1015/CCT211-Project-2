@@ -36,10 +36,10 @@ class DatabaseModel:
       # Accesses information from the database using column names
       self.conn.row_factory=sqlite3.Row
 
-      # Enables foerign key support
+      # Enables foreign key support
       self.conn.execute("PRAGMA foreign_keys=ON")
 
-  # Closes the connection to the databse
+  # Closes the connection to the database
   def close(self):
 
     if self.conn is not None:
@@ -301,7 +301,7 @@ class DatabaseModel:
         self.conn.rollback()
         raise
 
-  # Eseentially retrieves one book using its ID
+  # Essentially retrieves one book using its ID
   def get_book(self, book_id):
 
         cursor=self.conn.cursor()
@@ -398,7 +398,7 @@ class DatabaseModel:
 
   # Searching for the books
   def search_books(self, text, field, category=None, genre=None):
-        # Only allows these particular search ares
+        # Only allows these particular search areas
         search_fields={
             "id": "books.id",
             "ol_work_key": "books.ol_work_key",
