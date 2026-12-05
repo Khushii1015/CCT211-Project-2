@@ -346,7 +346,7 @@ def _get_genre_id(self, genre, category_id):
             JOIN book_authors
                 ON authors.author_id = book_authors.author_id
 
-            WHERE book_authors.book_id=?
+            WHERE book authors.book_id=?
 
             ORDER BY authors.author_name
 
@@ -364,7 +364,7 @@ def _get_genre_id(self, genre, category_id):
 
             FROM subjects
 
-            JOIN book_sucjects
+            JOIN book_subjects
                 ON subjects.subject_id=book_subjects.subject_id
 
             WHERE book subjects.book_id=?
