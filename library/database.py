@@ -400,7 +400,7 @@ def _get_genre_id(self, genre, category_id):
     def search_books(self, text, field, category=None, genre=None):
         # Only allows these particular search ares
         search_fields={
-          "id": "books.id",
+            "id": "books.id",
             "ol_work_key": "books.ol_work_key",
             "isbn": "books.isbn",
             "title": "books.title",
@@ -439,7 +439,7 @@ def _get_genre_id(self, genre, category_id):
 
         # Searches by the selected area
         if text:
-            if field=="id" or field=="year:
+            if field=="id" or field=="year":
                 try:
                   text=int(text)
                 except (ValueError, TypeError):
