@@ -348,7 +348,7 @@ class DatabaseModel:
             JOIN book_authors
                 ON authors.author_id = book_authors.author_id
 
-            WHERE book authors.book_id=?
+            WHERE book_authors.book_id=?
 
             ORDER BY authors.author_name
 
