@@ -92,7 +92,7 @@ def serach(self):
     self.selected_book = book 
     self.book_title.set(book["title"])
     self.book_authors.set(", ".join(book["authors"]))
-  if book["year"} is None:
+  if book["year"] is None:
     self.book_year.set("")
   else:
     self.book_year.set(str(book["year"]))
