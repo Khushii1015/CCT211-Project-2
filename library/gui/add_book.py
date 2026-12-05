@@ -54,7 +54,7 @@ class AddBookWindow(tk.Toplevel):
     for row, field in enumerate(fields):
       tk.Label(details_frame, text=field[0]).grid(row=row, column=0, sticky="w", padx=5)
       tk.Label(details_frame, textvariable=field[1]).grid(row=row, column=1, sticky="w")
-  tk.Button(self, text="Close", command=self.destroy).pack(pady=10)
+    tk.Button(self, text="Close", command=self.destroy).pack(pady=10)
   def clear_details(self):
     self.selected_book = {}
     self.book_title.set("")
