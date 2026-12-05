@@ -574,7 +574,7 @@ def _get_genre_id(self, genre, category_id):
         cursor=self.conn.cursor()
         cursor.execute("""
             SELECT
-                genres.genre_name
+                genres.genre_name,
                 COUNT(books.id) AS total
 
             FROM genres
@@ -587,7 +587,7 @@ def _get_genre_id(self, genre, category_id):
             ORDER BY genres.genre_name
         """)
         results=cursor.fetchall()
-        count={}
+        counts={}
         for result in results:
             counts[result["genre_name"]]=result["total"]
         return counts
@@ -598,20 +598,20 @@ def _get_genre_id(self, genre, category_id):
     cursor.execute("""
         SELECT
             categories.category_name,
-                COUNT(books.id) AS total
-            FROM categories
+            COUNT(books.id) AS total
+        FROM categories
 
-            LEFT JOIN books
-                ON categories.category_id=books.category_id
+        LEFT JOIN books
+            ON categories.category_id=books.category_id
 
-            GROUP BY categories.category_id
+        GROUP BY categories.category_id
 
-            ORDER BY categories.category_name
-        """)      
-        results=cursor.fetchall()
-        counts={}
-        for result in results:
-            counts[result["category_name"]]=result["total"]
-        return counts
+        ORDER BY categories.category_name
+    """)      
+    results=cursor.fetchall()
+    counts={}
+    for result in results:
+        counts[result["category_name"]]=result["total"]
+    return counts
 
 
