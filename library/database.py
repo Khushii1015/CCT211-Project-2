@@ -219,87 +219,87 @@ class DatabaseModel:
   # Adds a new book
   def add_book(self, book):
 
-          # Checks the information of the book
-          book=validate_book(book)
+    # Checks the information of the book
+    book=validate_book(book)
 
-          try:
+    try:
 
-              # Finds or adds the category
-              category_id=self._get_category_id(book["category"])
+        # Finds or adds the category
+        category_id=self._get_category_id(book["category"])
 
-              # Locates or adds the genre
-              genre_id=self._get_genre_id(
-                book["genre"], category_id
-              )
+        # Locates or adds the genre
+        genre_id=self._get_genre_id(
+            book["genre"], category_id
+        )
 
-              # Adds the main book record
-              cursor=self.conn.cursor()
+        # Adds the main book record
+        cursor=self.conn.cursor()
 
-              cursor.execute("""
-                  INSERT INTO books (
-                      ol_work_key,
-                      isbn,
-                      title,
-                      year,
-                      cover_id,
-                      copies,
-                      available,
-                      category_id,
-                      genre_id
-                  )
-
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-
-            """, (
-                book["ol_work_key"],
-                book["isbn"],
-                book["title"],
-                book["year"],
-                book["cover_id"],
-                book["copies"],
-                book["available"],
+        cursor.execute("""
+            INSERT INTO books (
+                ol_work_key,
+                isbn,
+                title,
+                year,
+                cover_id,
+                copies,
+                available,
                 category_id,
                 genre_id
-            ))
+            )
 
-            # Gets the ID of the new book added
-            book_id=cursor.lastrowid
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
 
-            # Correlates the book to its author
-            for author in book["authors"]:
+        """, (
+            book["ol_work_key"],
+            book["isbn"],
+            book["title"],
+            book["year"],
+            book["cover_id"],
+            book["copies"],
+            book["available"],
+            category_id,
+            genre_id
+        ))
 
-                author_id=self._get_author_id(author)
+        # Gets the ID of the new book added
+        book_id=cursor.lastrowid
 
-                self.conn.execute("""
-                    INSERT INTO book_authors(book_id, author_id)
-                    VALUES(?, ?)
-                """, (book_id, author_id))
+        # Correlates the book to its author
+        for author in book["authors"]:
 
-            # Connects the book to its subjects
-            for subject in book["subjects"]:
+            author_id=self._get_author_id(author)
 
-                subject_id=self._get_subject_id(subject)
+            self.conn.execute("""
+                INSERT INTO book_authors(book_id, author_id)
+                VALUES(?, ?)
+            """, (book_id, author_id))
 
-                self.conn.execute("""
-                    INSERT INTO book_subjects(book_id, subject_id)
-                    VALUES(?, ?)
-              """, (book_id, subject_id))
-            # Saving all the changes
-            self.conn.commit()
+        # Connects the book to its subjects
+        for subject in book["subjects"]:
 
-            return book_id
+            subject_id=self._get_subject_id(subject)
 
-            except sqlite3.IntegrityError as error
-                self.conn.rollback()
+            self.conn.execute("""
+                INSERT INTO book_subjects(book_id, subject_id)
+                VALUES(?, ?)
+            """, (book_id, subject_id))
+        # Saving all the changes
+        self.conn.commit()
 
-                raise ValueError(
-                  "The ISBN or Open Library work key already exists, "
-                  "or the book information conflicts with the database."
-                ) from error,
+        return book_id
 
-          except Exception:
-              self.conn.rollback()
-              raise
+    except sqlite3.IntegrityError as error:
+        self.conn.rollback()
+
+        raise ValueError(
+            "The ISBN or Open Library work key already exists, "
+            "or the book information conflicts with the database."
+        ) from error
+
+    except Exception:
+        self.conn.rollback()
+        raise
 
   # Eseentially retrieves one book using its ID
   def get_book(self, book_id):
@@ -474,30 +474,31 @@ class DatabaseModel:
 
   # Updating a present/existing book
   def update_book(
-        self, book_id, copies, available,
-        category, genre,
-    ):
+      self, book_id, copies, available,
+      category, genre,
+  ):
 
-      # Checking the book information before updating
-      copies, available, category, genre=(
-          validate_book_update(
-              copies, available, category, genre)
-      )
-      try:
-        # Finding or adding the category and genre
-          category_id=self._get_category_id(category)
-          genre_id=self._get_genre_id(genre, category_id)
-          cursor=self.conn.cursor()
+    # Checking the book information before updating
+    copies, available, category, genre=(
+        validate_book_update(
+            copies, available, category, genre)
+    )
 
-          cursor.execute("""
-              UPDATE books
-              SET
-                  copies=?,
-                  available=?,
-                  category_id=?,
-                  genre_id=?
+    try:
+      # Finding or adding the category and genre
+        category_id=self._get_category_id(category)
+        genre_id=self._get_genre_id(genre, category_id)
+        cursor=self.conn.cursor()
 
-              WHERE id=?
+        cursor.execute("""
+            UPDATE books
+            SET
+                copies=?,
+                available=?,
+                category_id=?,
+                genre_id=?
+
+            WHERE id=?
         """, (
             copies,
             available,
@@ -508,9 +509,9 @@ class DatabaseModel:
         self.conn.commit()
         return cursor.rowcount>0
 
-      except Exception:
-          self.conn.rollback()
-          raise
+    except Exception:
+        self.conn.rollback()
+        raise
 
   # Deleting a book
   def delete_book(self, book_id):
