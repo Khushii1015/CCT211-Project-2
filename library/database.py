@@ -153,19 +153,19 @@ def _get_category_id(self, category):
 def _get_genre_id(self, genre, category_id):
 
      result=self.conn.execute("""
-            SELECT genre_id FROM genres
-            WHERE genre_name=? AND category_id=?
-        """, (genre, category_id)).fetchone()
+          SELECT genre_id FROM genres
+          WHERE genre_name=? AND category_id=?
+      """, (genre, category_id)).fetchone()
 
-        if result is not None:
-          return result["genre_id:]
+      if result is not None:
+        return result["genre_id"]
 
-        cursor=self.conn.execute("""
-            INSERT INTO genres(genre_name, category_id)
-            VALUES(?, ?)
-        """, (genre, category_id))
+      cursor=self.conn.execute("""
+          INSERT INTO genres(genre_name, category_id)
+          VALUES(?, ?)
+      """, (genre, category_id))
 
-        return cursor.lastrowid
+      return cursor.lastrowid
 
 # Finds an author or adds the author if it is necessary
     def _get_author_id(self, author):
@@ -224,31 +224,31 @@ def _get_genre_id(self, genre, category_id):
 
           try:
 
-            # Finds or adds the category
-            category_id=self._get_category_id(book["category"[)
+              # Finds or adds the category
+              category_id=self._get_category_id(book["category"])
 
-            # Locates or adds the genre
-            genre_id=self._get_genre_id(
-              book["genre"], category_id
-            )
+              # Locates or adds the genre
+              genre_id=self._get_genre_id(
+                book["genre"], category_id
+              )
 
-            # Adds the main book record
-            cursor=self.conn.cursor()
+              # Adds the main book record
+              cursor=self.conn.cursor()
 
-            cursor.execute("""
-                INSERT INTO books (
-                    ol_work_key,
-                    isbn,
-                    title,
-                    year,
-                    cover_id,
-                    copies,
-                    available,
-                    category_id,
-                    genre_id
-                )
+              cursor.execute("""
+                  INSERT INTO books (
+                      ol_work_key,
+                      isbn,
+                      title,
+                      year,
+                      cover_id,
+                      copies,
+                      available,
+                      category_id,
+                      genre_id
+                  )
 
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
 
             """, (
                 book["ol_work_key"],
@@ -268,13 +268,22 @@ def _get_genre_id(self, genre, category_id):
             # Correlates the book to its author
             for author in book["authors"]:
 
-                author_id=self.get_author_id(author)
+                author_id=self._get_author_id(author)
 
                 self.conn.execute("""
                     INSERT INTO book_authors(book_id, author_id)
                     VALUES(?, ?)
                 """, (book_id, author_id))
 
+                # Connects the book to its subjects
+                for subject in book["subjects"]:
+
+                    subject_id = self._get_subject_id(subject)
+
+                    self.conn.execute("""
+                        INSERT INTO book_subjects(book_id, subject_id)
+                        VALUES(?, ?)
+                    """, (book_id, subject_id))
                 # Saving all the changes
                 self.conn.commit()
 
@@ -286,7 +295,7 @@ def _get_genre_id(self, genre, category_id):
                 raise ValueError(
                   "The ISBN or Open Library work key already exists, "
                   "or the book information conflicts with the database."
-                )from error
+                ) from error
 
           except Exception:
               self.conn.rollback()
