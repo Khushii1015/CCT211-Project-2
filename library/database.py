@@ -52,79 +52,79 @@ class DatabaseModel:
     self.conn.executescript("""
 
       CREATE TABLE IF NOT EXISTS categories (
-        category_id INTEGER PRIMARY KEY AUTOINCREMENT,
-        category_name TEXT NOT NULL UNIQUE COLLATE NOCASE
+          category_id INTEGER PRIMARY KEY AUTOINCREMENT,
+          category_name TEXT NOT NULL UNIQUE COLLATE NOCASE
       );
 
       CREATE TABLE IF NOT EXISTS genres (
-        genre_id INTEGER PRIMARY KEY AUTOINCREMENT,
-        genre_name TEXT NOT NULL COLLATE NOCASE,
-        category_id INTEGER NOT NULL,
+          genre_id INTEGER PRIMARY KEY AUTOINCREMENT,
+          genre_name TEXT NOT NULL COLLATE NOCASE,
+          category_id INTEGER NOT NULL,
 
-        UNIQUE(genre_name, category_id),
+          UNIQUE(genre_name, category_id),
 
-        FOREIGN KEY(category_id)
+          FOREIGN KEY(category_id)
             REFERENCES categories(category_id)
       );
       
       CREATE TABLE IF NOT EXISTS authors (
-        author_id INTEGER PRIMARY KEY AUTOINCREMENT,
-        ol_key TEXT UNIQUE,
-        author_name TEXT NOT NULL COLLATE NOCASE
-    );
+          author_id INTEGER PRIMARY KEY AUTOINCREMENT,
+          ol_key TEXT UNIQUE,
+          author_name TEXT NOT NULL COLLATE NOCASE
+      );
     
       CREATE TABLE IF NOT EXISTS subjects (
-      subject_id INTEGER PRIMARY KEY AUTOINCREMENT,
-      subject_name TEXT NOT NULL UNIQUE COLLATE NOCASE
-    );
+          subject_id INTEGER PRIMARY KEY AUTOINCREMENT,
+          subject_name TEXT NOT NULL UNIQUE COLLATE NOCASE
+      );
 
     CREATE TABLE IF NOT EXISTS books (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      ol_work_key TEXT UNIQUE,
-      isbn TEXT UNIQUE, 
-      title TEXT NOT NULL,
-      year INTEGER,
-      cover_id INTEGER,
-      copies INTEGER NOT NULL CHECK(copies>0),
-      available INTEGER NOT NULL,
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        ol_work_key TEXT UNIQUE,
+        isbn TEXT UNIQUE, 
+        title TEXT NOT NULL,
+        year INTEGER,
+        cover_id INTEGER,
+        copies INTEGER NOT NULL CHECK(copies>0),
+        available INTEGER NOT NULL,
 
-      category_id INTEGER NOT NULL,
-      genre_id INTEGER NOT NULL,
+        category_id INTEGER NOT NULL,
+        genre_id INTEGER NOT NULL,
 
-      CHECK(available>=0),
-      CHECK(available<=copies),
+        CHECK(available>=0),
+        CHECK(available<=copies),
 
-      FOREIGN KEY(category_id)
-        REFERENCES categories(category_id)
+        FOREIGN KEY(category_id)
+            REFERENCES categories(category_id),
 
-      FOREIGN KEY(genre_id)
-        REFERENCES genres(genre_id)
+        FOREIGN KEY(genre_id)
+            REFERENCES genres(genre_id)
     );
 
     CREATE TABLE IF NOT EXISTS book_authors (
-      book_id INTEGER NOT NULL,
-      author_id INTEGER NOT NULL,
+        book_id INTEGER NOT NULL,
+        author_id INTEGER NOT NULL,
 
-      PRIMARY KEY(book_id, author_id),
+        PRIMARY KEY(book_id, author_id),
 
-      FOREIGN KEY(book_id)
-          REFERENCES books(id) ON DELETE CASCADE,
+        FOREIGN KEY(book_id)
+            REFERENCES books(id) ON DELETE CASCADE,
 
-      FOREIGN KEY(author_id)
-          REFERENCES authors(author_id)
+        FOREIGN KEY(author_id)
+            REFERENCES authors(author_id)
     );
 
     CREATE TABLE IF NOT EXISTS book_subjects (
-      book_id INTEGER NOT NULL, 
-      subject_id INTEGER NOT NULL,
+        book_id INTEGER NOT NULL, 
+        subject_id INTEGER NOT NULL,
 
-      PRIMARY KEY(book_id, subject_id),
+        PRIMARY KEY(book_id, subject_id),
 
-      FOREIGN KEY(book_id)
-          REFERENCES books(id) ON DELETE CASCADE, 
+        FOREIGN KEY(book_id)
+            REFERENCES books(id) ON DELETE CASCADE, 
           
-      FOREIGN KEY(subject_id)
-          REFERENCES subjects(subject_id)
+        FOREIGN KEY(subject_id)
+            REFERENCES subjects(subject_id)
     );
 
 """)
