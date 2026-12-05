@@ -132,7 +132,7 @@ class DatabaseModel:
       self.conn.commit()
 
 # Finds a category or adds it if it doesn't exist
-def _get_category_id(self, category):
+  def _get_category_id(self, category):
 
     result=self.conn.execute("""
         SELECT category_id FROM categories
@@ -150,7 +150,7 @@ def _get_category_id(self, category):
     return cursor.lastrowid
 
 # Finds a genre or adds it if it doesn't exist
-def _get_genre_id(self, genre, category_id):
+  def _get_genre_id(self, genre, category_id):
 
      result=self.conn.execute("""
           SELECT genre_id FROM genres
@@ -170,7 +170,7 @@ def _get_genre_id(self, genre, category_id):
       return cursor.lastrowid
 
 # Finds an author or adds the author if it is necessary
-    def _get_author_id(self, author):
+  def _get_author_id(self, author):
 
         name=author["name"]
         ol_key=author["ol_key"]
@@ -218,8 +218,8 @@ def _get_genre_id(self, genre, category_id):
 
         return cursor.lastrowid
 
-      # Adds a new book
-      def add_book(self, book):
+    # Adds a new book
+    def add_book(self, book):
 
           # Checks the information of the book
           book=validate_book(book)
@@ -304,7 +304,7 @@ def _get_genre_id(self, genre, category_id):
               raise
 
   # Eseentially retrieves one book using its ID
-    def get_book(self, book_id):
+  def get_book(self, book_id):
 
         cursor=self.conn.cursor()
 
@@ -382,8 +382,8 @@ def _get_genre_id(self, genre, category_id):
 
         return book
 
-    # Retrieves all of the books
-    def get_all_books(self):
+  # Retrieves all of the books
+  def get_all_books(self):
         cursor=self.conn.cursor()
 
         cursor.execute("""
@@ -398,8 +398,8 @@ def _get_genre_id(self, genre, category_id):
             books.append(book)
         return books
 
-    # Searching for the books
-    def search_books(self, text, field, category=None, genre=None):
+  # Searching for the books
+  def search_books(self, text, field, category=None, genre=None):
         # Only allows these particular search ares
         search_fields={
             "id": "books.id",
@@ -474,8 +474,8 @@ def _get_genre_id(self, genre, category_id):
             books.append(book)
         return books
 
-    # Updating a present/existing book
-    def update_book(
+  # Updating a present/existing book
+  def update_book(
         self, book_id, copies, available,
         category, genre,
     ):
@@ -515,7 +515,7 @@ def _get_genre_id(self, genre, category_id):
           raise
 
   # Deleting a book
-    def delete_book(self, book_id):
+  def delete_book(self, book_id):
         cursor=self.conn.cursor()
         cursor.execute("""
             DELETE FROM books
@@ -525,7 +525,7 @@ def _get_genre_id(self, genre, category_id):
         return cursor.rowcount>0
 
   # Included to retrieve all of the categories
-    def get_categories(self):
+  def get_categories(self):
         cursor=self.conn.cursor()
         cursor.execute("""
             SELECT category_name
@@ -539,8 +539,8 @@ def _get_genre_id(self, genre, category_id):
             categories.append(result["category_name"])
         return categories
 
-    # Retrieving and returning a sorted list that contains genre names, and may be filtered based on category
-    def get_genres(self, category=None):
+  # Retrieving and returning a sorted list that contains genre names, and may be filtered based on category
+  def get_genres(self, category=None):
         cursor=self.conn.cursor()
         if category:
             cursor.execute("""
@@ -571,8 +571,8 @@ def _get_genre_id(self, genre, category_id):
             genres.append(result["genre_name"])
         return genres
 
-    # Counting the books based on genre
-    def count_by_genre(self):
+  # Counting the books based on genre
+  def count_by_genre(self):
         cursor=self.conn.cursor()
         cursor.execute("""
             SELECT
@@ -594,8 +594,8 @@ def _get_genre_id(self, genre, category_id):
             counts[result["genre_name"]]=result["total"]
         return counts
 
-    # Counting the books based on category
-    def count_by_category(self):
+  # Counting the books based on category
+  def count_by_category(self):
     cursor=self.conn.cursor()
     cursor.execute("""
         SELECT
