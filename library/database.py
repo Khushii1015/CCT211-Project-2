@@ -87,7 +87,6 @@ class DatabaseModel:
       cover_id INTEGER,
       copies INTEGER NOT NULL CHECK(copies>0),
       available INTEGER NOT NULL,
-      shelf_location TEXT,
 
       category_id INTEGER NOT NULL,
       genre_id INTEGER NOT NULL,
