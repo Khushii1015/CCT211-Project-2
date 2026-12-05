@@ -81,19 +81,19 @@ class AddBookWindow(tk.Toplevel):
       year = book["year"]
       if year is None:
         year = ""
-    self.table.insert("", "end", iid=str(row), text=book["title"], values=(author, year))
+      self.table.insert("", "end", iid=str(row), text=book["title"], values=(author, year))
   def select_book(self, event):
-  selected = event.widget.selection()
-  if not selected:
-    self.clear_details()
-    return
+    selected = event.widget.selection()
+    if not selected:
+      self.clear_details()
+      return
 
-  book = self.results[int(selected[0])]
-  self.selected_book = book 
-  self.book_title.set(book["title"])
-  self.book_authors.set(", ".join(book["authors"]))
-  if book["year"] is None:
-    self.book_year.set("")
-  else:
-    self.book_year.set(str(book["year"]))
-  self.book_cover.set(get_cover_url(book["cover_id"]))
+    book = self.results[int(selected[0])]
+    self.selected_book = book 
+    self.book_title.set(book["title"])
+    self.book_authors.set(", ".join(book["authors"]))
+    if book["year"] is None:
+      self.book_year.set("")
+    else:
+      self.book_year.set(str(book["year"]))
+    self.book_cover.set(get_cover_url(book["cover_id"]))
