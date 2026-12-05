@@ -372,7 +372,7 @@ def _get_genre_id(self, genre, category_id):
             ORDER BY subjects.subject_name
 
         """, (book_id,))
-        subjects=cursor.fetchfall()
+        subjects=cursor.fetchall()
         book["subjects"]=[]
 
         for subject in subjects:
