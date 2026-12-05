@@ -78,58 +78,58 @@ class DatabaseModel:
           subject_name TEXT NOT NULL UNIQUE COLLATE NOCASE
       );
 
-    CREATE TABLE IF NOT EXISTS books (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        ol_work_key TEXT UNIQUE,
-        isbn TEXT UNIQUE, 
-        title TEXT NOT NULL,
-        year INTEGER,
-        cover_id INTEGER,
-        copies INTEGER NOT NULL CHECK(copies>0),
-        available INTEGER NOT NULL,
+      CREATE TABLE IF NOT EXISTS books (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          ol_work_key TEXT UNIQUE,
+          isbn TEXT UNIQUE, 
+          title TEXT NOT NULL,
+          year INTEGER,
+          cover_id INTEGER,
+          copies INTEGER NOT NULL CHECK(copies>0),
+          available INTEGER NOT NULL,
 
-        category_id INTEGER NOT NULL,
-        genre_id INTEGER NOT NULL,
+          category_id INTEGER NOT NULL,
+          genre_id INTEGER NOT NULL,
 
-        CHECK(available>=0),
-        CHECK(available<=copies),
+          CHECK(available>=0),
+          CHECK(available<=copies),
 
-        FOREIGN KEY(category_id)
-            REFERENCES categories(category_id),
+          FOREIGN KEY(category_id)
+              REFERENCES categories(category_id),
 
-        FOREIGN KEY(genre_id)
-            REFERENCES genres(genre_id)
-    );
+          FOREIGN KEY(genre_id)
+              REFERENCES genres(genre_id)
+      );
 
-    CREATE TABLE IF NOT EXISTS book_authors (
-        book_id INTEGER NOT NULL,
-        author_id INTEGER NOT NULL,
+      CREATE TABLE IF NOT EXISTS book_authors (
+          book_id INTEGER NOT NULL,
+          author_id INTEGER NOT NULL,
 
-        PRIMARY KEY(book_id, author_id),
+          PRIMARY KEY(book_id, author_id),
 
-        FOREIGN KEY(book_id)
-            REFERENCES books(id) ON DELETE CASCADE,
+          FOREIGN KEY(book_id)
+              REFERENCES books(id) ON DELETE CASCADE,
 
-        FOREIGN KEY(author_id)
-            REFERENCES authors(author_id)
-    );
+          FOREIGN KEY(author_id)
+              REFERENCES authors(author_id)
+      );
 
-    CREATE TABLE IF NOT EXISTS book_subjects (
-        book_id INTEGER NOT NULL, 
-        subject_id INTEGER NOT NULL,
+        CREATE TABLE IF NOT EXISTS book_subjects (
+          book_id INTEGER NOT NULL, 
+          subject_id INTEGER NOT NULL,
 
-        PRIMARY KEY(book_id, subject_id),
+          PRIMARY KEY(book_id, subject_id),
 
-        FOREIGN KEY(book_id)
-            REFERENCES books(id) ON DELETE CASCADE, 
+          FOREIGN KEY(book_id)
+              REFERENCES books(id) ON DELETE CASCADE, 
           
-        FOREIGN KEY(subject_id)
-            REFERENCES subjects(subject_id)
-    );
+          FOREIGN KEY(subject_id)
+              REFERENCES subjects(subject_id)
+      );
 
-""")
+      """)
 
-self.conn.commit()
+      self.conn.commit()
 
 # Finds a category or adds it if it doesn't exist
 def _get_category_id(self, category):
