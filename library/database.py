@@ -158,7 +158,7 @@ def _get_genre_id(self, genre, category_id):
       """, (genre, category_id)).fetchone()
 
       if result is not None:
-        return result["genre_id"]
+          return result["genre_id"]
 
       cursor=self.conn.execute("""
           INSERT INTO genres(genre_name, category_id)
