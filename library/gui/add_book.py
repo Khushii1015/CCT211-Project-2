@@ -51,10 +51,10 @@ class AddBookWindow(tk.Toplevel):
     details_frame.pack(padx=10, pady=10)
 
     fields = [ ("Title", self.book_title), ("Author", self.book_authors), ("First publication year", self.book_year),("Cover URL", self.book_cover)]
-  for row, field in enumerate(fields):
-    tk.Label(details_frame, text=field[0]).grid(row=row, column=0, sticky="w", padx=5)
-    tk.Label(details_frame, textvariable=field[1]).grid(row=row, column=1, sticky="w")
-    tk.Button(self, text="Close", command=self.destroy).pack(pady=10)
+    for row, field in enumerate(fields):
+      tk.Label(details_frame, text=field[0]).grid(row=row, column=0, sticky="w", padx=5)
+      tk.Label(details_frame, textvariable=field[1]).grid(row=row, column=1, sticky="w")
+  tk.Button(self, text="Close", command=self.destroy).pack(pady=10)
   def clear_details(self):
     self.selected_book = {}
     self.book_title.set("")
@@ -72,26 +72,26 @@ class AddBookWindow(tk.Toplevel):
       messagebox.showwarning("Search", "Enter a title or author.")
       return
     books = search_books(self.search_field.get(), query)
-self.results = [get_book_details(book) for book in books]
-if not self.results:
-messagebox.showinfo("Search results", "No matching books found.")
-  return 
-for row, book in enumerate(self.results):
-  author = ", ".join(book["authors"])
-  year = book["year"]
-  if year is None:
-    year = ""
-self.table.insert("", "end", iid=str(row), text=book["title"], values=(author, year))
+    self.results = [get_book_details(book) for book in books]
+    if not self.results:
+      messagebox.showinfo("Search results", "No matching books found.")
+      return 
+    for row, book in enumerate(self.results):
+      author = ", ".join(book["authors"])
+      year = book["year"]
+      if year is None:
+        year = ""
+    self.table.insert("", "end", iid=str(row), text=book["title"], values=(author, year))
 def select_book(self, event):
-selected = event.widget.selection()
-if not selected:
-self.clear_details()
-return
+  selected = event.widget.selection()
+  if not selected:
+    self.clear_details()
+    return
 
-book = self.results[int(selected[0])]
-self.selected_book = book 
-self.book_title.set(book["title"])
-self.book_authors.set(", ".join(book["authors"]))
+  book = self.results[int(selected[0])]
+  self.selected_book = book 
+  self.book_title.set(book["title"])
+  self.book_authors.set(", ".join(book["authors"]))
   if book["year"] is None:
     self.book_year.set("")
   else:
