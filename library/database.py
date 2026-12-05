@@ -163,8 +163,10 @@ def _get_genre_id(self, genre, category_id):
       cursor=self.conn.execute("""
           INSERT INTO genres(genre_name, category_id)
           VALUES(?, ?)
-      """, (genre, category_id))
-
+          """,
+          (genre, category_id)
+          )
+  
       return cursor.lastrowid
 
 # Finds an author or adds the author if it is necessary
