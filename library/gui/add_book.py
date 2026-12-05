@@ -43,7 +43,7 @@ def create_widgets(self):
   scrollbar = ttk.Scrollbar(results_frame, orient=tk.VERTICAL, command=self.table.yview)
   self.table.config(yscrollcommand=scrollbar.set)
 
-  scrollbar.pack(side="right", fill="y')
+  scrollbar.pack(side="right", fill="y")
   self.table.pack(side="left", fill="both", expand=True)
   self.table.bind("<<TreeViewSelect>>", self.select_book)
 
