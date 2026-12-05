@@ -495,7 +495,7 @@ def _get_genre_id(self, genre, category_id):
                     copies=?,
                     available=?,
                     category_id=?,
-                    genre_id=?,
+                    genre_id=?
 
                 WHERE id=?
           """, (
@@ -520,7 +520,7 @@ def _get_genre_id(self, genre, category_id):
             WHERE id=?
         """, (book_id,))
         self.conn.commit()
-        return cursor.rowcount > 0
+        return cursor.rowcount>0
 
   # Included to retrieve all of the categories
     def get_categories(self):
