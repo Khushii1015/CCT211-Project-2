@@ -82,7 +82,7 @@ class AddBookWindow(tk.Toplevel):
       if year is None:
         year = ""
     self.table.insert("", "end", iid=str(row), text=book["title"], values=(author, year))
-def select_book(self, event):
+  def select_book(self, event):
   selected = event.widget.selection()
   if not selected:
     self.clear_details()
