@@ -59,9 +59,9 @@ class DatabaseModel:
       CREATE TABLE IF NOT EXISTS genres (
         genre_id INTEGER PRIMARY KEY AUTOINCREMENT,
         genre_name TEXT NOT NULL COLLATE NOCASE,
-        category_id INTEGER NOT NULL
+        category_id INTEGER NOT NULL,
 
-        UNIQUE(genre_name, category_id)
+        UNIQUE(genre_name, category_id),
 
         FOREIGN KEY(category_id)
             REFERENCES categories(category_id)
