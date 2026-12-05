@@ -72,26 +72,26 @@ class AddBookWindow(tk.Toplevel):
       messagebox.showwarning("Search", "Enter a title or author.")
       return
     books = search_books(self.search_field.get(), query)
-    self.results = [get_book_details(book) for book in books]
-    if not self.results:
-      messagebox.showinfo("Search results", "No matching books found.")
-      return 
-    for row, book in enumerate(self.results):
-      author = ", ".join(book["authors"])
-      year = book["year"]
-      if year is None:
-      year = ""
-      self.table.insert("", "end", iid=str(row), text=book["title"], values=(author, year))
-  def select_book(self, event):
-    selected = event.widget.selection()
-    if not selected:
-      self.clear_details()
-      return
+self.results = [get_book_details(book) for book in books]
+if not self.results:
+messagebox.showinfo("Search results", "No matching books found.")
+  return 
+for row, book in enumerate(self.results):
+  author = ", ".join(book["authors"])
+  year = book["year"]
+  if year is None:
+    year = ""
+self.table.insert("", "end", iid=str(row), text=book["title"], values=(author, year))
+def select_book(self, event):
+selected = event.widget.selection()
+if not selected:
+self.clear_details()
+return
 
-    book = self.results[int(selected[0])]
-    self.selected_book = book 
-    self.book_title.set(book["title"])
-    self.book_authors.set(", ".join(book["authors"]))
+book = self.results[int(selected[0])]
+self.selected_book = book 
+self.book_title.set(book["title"])
+self.book_authors.set(", ".join(book["authors"]))
   if book["year"] is None:
     self.book_year.set("")
   else:
