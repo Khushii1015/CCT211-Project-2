@@ -129,7 +129,7 @@ class DatabaseModel:
 
       """)
 
-      self.conn.commit()
+    self.conn.commit()
 
 # Finds a category or adds it if it doesn't exist
   def _get_category_id(self, category):
@@ -152,22 +152,20 @@ class DatabaseModel:
 # Finds a genre or adds it if it doesn't exist
   def _get_genre_id(self, genre, category_id):
 
-     result=self.conn.execute("""
-          SELECT genre_id FROM genres
-          WHERE genre_name=? AND category_id=?
-      """, (genre, category_id)).fetchone()
+    result=self.conn.execute("""
+        SELECT genre_id FROM genres
+        WHERE genre_name=? AND category_id=?
+    """, (genre, category_id)).fetchone()
 
-      if result is not None:
-          return result["genre_id"]
+    if result is not None:
+        return result["genre_id"]
 
-      cursor=self.conn.execute("""
-          INSERT INTO genres(genre_name, category_id)
-          VALUES(?, ?)
-          """,
-          (genre, category_id)
-          )
+    cursor=self.conn.execute("""
+        INSERT INTO genres(genre_name, category_id)
+        VALUES(?, ?)
+    """, (genre, category_id))
   
-      return cursor.lastrowid
+    return cursor.lastrowid
 
 # Finds an author or adds the author if it is necessary
   def _get_author_id(self, author):
