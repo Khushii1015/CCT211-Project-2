@@ -325,14 +325,13 @@ class Dashboard:
             self.db.delete_book(book_id)
             self.load_books()
 
-    # Placeholder until the Book Details window is ready
+       # Opens the Book Details window for the selected book
     def view_details(self):
         book_id = self.get_selected_id()
         if book_id is None:
             return
         self.details_window = BookDetailWindow(self.root,
                                                self.find_book(book_id))
-
 
     # Saves every book to a CSV file
     def export_csv(self):
