@@ -8,10 +8,12 @@ class DatabaseModel:
   # Connects directly to the library database when the class is created
   def __init__(self):
 
-    #Locates the main project folder
-    project_folder=os.path.dirname(
-      os.path.dirname(os.path.abspath(__file__))
-    )
+    #Locates the main project folder since there were multiple branches we were working on
+    project_folder=os.path.dirname(os.path.abspath(__file__))
+
+    # Establishes the location for the database file
+    self.path=os.path.join(project_folder, "library.db")
+    
 
     # Locates the data folder
     data_folder=os.path.join(project_folder, "data")
