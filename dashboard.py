@@ -83,7 +83,6 @@ class Dashboard:
             ("Add Book", self.add_book),
             ("Edit", self.edit_book),
             ("Delete", self.delete_book),
-            ("View Details", self.view_details),
         ]
 
         self.build_menu_bar()
