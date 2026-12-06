@@ -12,7 +12,7 @@ def validate_book(book):
 
     for field in required_fields:
         if field not in book or book[field] is None:
-            raise ValueError(field.replace("_", " ").title() + " is required.")
+            raise ValueError(field.title() + " is required.")
 
     # Checking the title of the book
     if not str(book["title"]).strip():
@@ -40,26 +40,16 @@ def validate_book(book):
             "name": name
         })
 
-    # Checking the book subjects
-    subjects=book.get("subjects", [])
-    if not isinstance(subjects, list):
-        raise ValueError("Subjects must be provided as a list.")
-
-    clean_subjects=[]
-
-    for subject in subjects:
-        subject=str(subject).strip()
-        if subject and subject not in clean_subjects:
-            clean_subjects.append(subject)
-
     # Checking based on the genre and category
     category=str(book["category"]).strip()
     genre=str(book["genre"]).strip()
 
-    if not category:
-        raise ValueError("Category cannot be empty.")
-    if not genre:
-        raise ValueError("Genre cannot be empty.")
+    copies, available, category, genre=validate_book_update
+        book["copies"],
+        book["available"],
+        category,
+        genre
+
 
     # Checking the number of book copies
     try:
@@ -114,7 +104,6 @@ def validate_book(book):
         "title": str(book["title"]).strip(),
         "year": year,
         "authors": clean_authors,
-        "subjects": clean_subjects,
         "cover_id": cover_id,
         "category": category,
         "genre": genre,
@@ -130,7 +119,7 @@ def validate_book_update(copies, available, category, genre):
         copies=int(copies)
         available=int(available)
     except (ValueError, TypeError):
-        raise ValueError("Copies and availablity must be whole numbers.")
+        raise ValueError("Copies and availability must be whole numbers.")
 
     if copies<1:
         raise ValueError("Copies must be at least 1.")
