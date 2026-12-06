@@ -80,14 +80,14 @@ class Dashboard:
        self.build_table()
         self.load_books()
 
-    # Books, View and File menus at the top
+    #making the menu at the top that shows the books, view, and file.
     def build_menu_bar(self):
         menu_frame = ttk.Frame(self.main_frame)
         menu_frame.pack(fill="x", pady=(0, 5))
 
         self.add_menu(menu_frame, "Books", self.actions)
         self.add_menu(menu_frame, "View", [
-            ("Refresh", self.reload_books),
+            ("Refresh", self.load_books),
             ("Statistics", self.show_stats),
         ])
         self.add_menu(menu_frame, "File", [
@@ -139,10 +139,12 @@ class Dashboard:
             ("Genre:", self.genre_filter, GENRES),
         ]
         for label, var, values in filters:
-            ttk.Label(search_frame, text=label).pack(side="left", padx=5)
-            ttk.Combobox(search_frame, textvariable=var,
-                         values=["All"] + values, state="readonly",
-                         width=16).pack(side="left", padx=5)
+        ttk.Label(search_frame, text="Genre:").pack(side="left", padx=5) # making the genre filter
+        self.genre_box = ttk.Combobox(search_frame,
+                                      textvariable=self.genre_filter,
+                                      values=["All"], state="readonly",
+                                      width=16)
+        self.genre_box.pack(side="left", padx=5)
 
     # The catalogue table with a scrollbar
     def build_table(self):
