@@ -5,6 +5,7 @@ from tkinter import filedialog, messagebox, ttk
 from add_book import (AddBookWindow, BookDetailWindow, CATEGORIES,
                       DEFAULT_GENRES, show)
 from database import DatabaseModel
+from openlibrary import get_book_details, search_books
 
 # Names of the tables columns
 COLUMNS = (
@@ -19,6 +20,15 @@ COLUMNS = (
 )
 COLUMN_IDS = ("title", "authors", "year", "isbn", "category", "genre",
               "copies", "available")  # ids for the table columns
+
+# Searches that fill an empty database the first time the app opens:
+# (search field, search text, category, genre)
+STARTER_SEARCHES = [
+    ("author", "agatha christie", "Non-academic", "Mystery"),
+    ("author", "jane austen", "Non-academic", "Fiction"),
+    ("title", "introduction to algorithms", "Academic", "Computer Science"),
+    ("author", "walter isaacson", "Non-academic", "Biography"),
+]
 
 
 # returns "1 book" or "3 books" (singular vs plural)
@@ -82,6 +92,7 @@ class Dashboard:
         self.build_status_bar()
         self.build_buttons()
         self.build_table()
+        self.add_starter_books()
         self.load_books()
 
     # making the menu at the top that shows the books, view, and file.
@@ -190,6 +201,30 @@ class Dashboard:
         for text, command in self.actions:
             ttk.Button(button_frame, text=text,
                        command=command).pack(side="left", padx=5)
+
+    # Fills an empty database with books from Open Library.
+    # Only runs while the database is empty, so it needs internet once.
+    def add_starter_books(self):
+        if self.db.get_all_books():
+            return
+        for field, text, category, genre in STARTER_SEARCHES:
+            try:
+                results = search_books(field, text)
+            except OSError:
+                messagebox.showwarning(
+                    "Starter Books",
+                    "Could not reach Open Library, so no books were added.")
+                return
+            for result in results[:5]:
+                book = get_book_details(result)
+                book["category"] = category
+                book["genre"] = genre
+                book["copies"] = 3
+                book["available"] = 3
+                try:
+                    self.db.add_book(book)
+                except ValueError:
+                    continue  # skips duplicates and books with no author
 
     # Reads every book from the database. Call this after anything
     # changes the database (add, edit, delete)
