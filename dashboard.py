@@ -5,9 +5,6 @@ from tkinter import filedialog, messagebox, ttk
 from add_book import AddBookWindow, BookDetailWindow, CATEGORIES, DEFAULT_GENRES, show
 from database import DatabaseModel
 
-
-#khushi is learning git
-
 # Each column of the table: (column id, heading text, width)
 COLUMNS = (
     ("title", "Title", 250),
