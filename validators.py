@@ -44,7 +44,7 @@ def validate_book(book):
     category=str(book["category"]).strip()
     genre=str(book["genre"]).strip()
 
-    copies, available, category, genre=(validate_book_update
+    copies, available, category, genre=validate_book_update(
         book["copies"],
         book["available"],
         category,

@@ -2,9 +2,16 @@ import tkinter as tk
 from tkinter import ttk
 from tkinter import messagebox 
 from openlibrary import search_books, get_book_details, get_cover_url 
-import urlib.request
+import urllib.request #fixed the import typo
 import io
 from PIL import Image, ImageTk 
+CATEGORIES = ["Academic", "Non-academic"]
+DEFAULT_GENRES = ["Fiction", "Computer Science", "Mystery", "Biography"]
+
+def show(value):
+  if value is None:
+    return ""
+  return str(value)
 
 class AddBookWindow(tk.Toplevel):
   def __init__(self, parent, db, on_save):
@@ -35,8 +42,9 @@ class AddBookWindow(tk.Toplevel):
     tk.Radiobutton(search_frame, text="Title", variable=self.search_field, value="title").grid(row=0, column=0)
 
     tk.Radiobutton(search_frame, text="Author", variable=self.search_field, value="author").grid(row=0, column=1)
-    tk.Entry(search_frame, textvariable=self.search_text, width=30).grid(row=1, column=0, columnspan=2)
-    tk.Button(search_frame, text="Search", command=self.search).grid(row=1, column=2, padx=5)
+    tk.Radiobutton(search_frame, text="ISBN", variable=self.search_field, value="isbn").grid(row=0, column=2) #Added an ISbn option asw
+    tk.Entry(search_frame, textvariable=self.search_text, width=30).grid(row=1, column=0, columnspan=3)
+    tk.Button(search_frame, text="Search", command=self.search).grid(row=1, column=3, padx=5)
 
     results_frame = tk.Frame(self)
     results_frame.pack(fill="both", expand=True, padx=10, pady=10)
@@ -68,14 +76,13 @@ class AddBookWindow(tk.Toplevel):
     ttk.Combobox(
         inventory_frame,
         textvariable=self.category,
-        values=["Academic", "Non-academic],
+        values=CATEGORIES, #this was mising a closing sign
         state="readonly").grid(row=0, column=1)
     tk.Label(inventory_frame, text="Genre").grid(row=1, column=0)
     ttk.Combobox(
         inventory_frame,
         textvariable=self.genre,
-        values=["Fiction", "Computer Science", "Mystery", "Biography"],
-        state="readonly").grid(row=1, column=1)
+        values=sorted(set(DEFAULT_GENRES + self.db.get_genres()))).grid(row=1, column=1)
     tk.Label(inventory_frame, text="Copies").grid(row=2, column=0)
     tk.Entry(inventory_frame, textvariable=self.copies).grid(row=2, column=1)
 
@@ -102,14 +109,14 @@ class AddBookWindow(tk.Toplevel):
     try:
       books = search_books(self.search_field.get(), query)
     except OSError:
-      messagebox.showerror("Search Failed", "Could not Reach Open Library")
+      messagebox.showerror("Search Failed", "Could not Reach Open Library") #Weaker error handling, can be changed it grp wants
       return
     self.results = [get_book_details(book) for book in books]
     if not self.results:
       messagebox.showinfo("Search results", "No matching books found.")
       return 
     for row, book in enumerate(self.results):
-      author = ", ".join([a["name"] for a in book["authors]])
+      author = ", ".join([a["name"] for a in book["authors"]]) #clsoed it
       year = book["year"]
       if year is None:
         year = ""
@@ -135,21 +142,21 @@ class AddBookWindow(tk.Toplevel):
       return
 
     try:
-      book = self.selected_book
+      book = dict(self.selected_book)
       book["category"] = self.category.get()
       book["genre"] = self.genre.get()
-      book["copies"] = int(self.copies.get())
-      book["available"] = int(self.available.get())
+      book["copies"] = self.copies.get()
+      book["available"] = self.available.get()
 
       self.db.add_book(book)
-    except ValueError:
-      messagebox.showerror("Add Book", "Please enter valid book details.")
+    except ValueError as error:
+      messagebox.showerror("Add Book", str(error)) #shows the exact error meessage now
       return
 
     self.on_save()
     self.destroy()
-
-    class BookDetailWindow(tk.Toplevel):
+    
+class BookDetailWindow(tk.Toplevel):
   def __init__(self, parent, book):
     super().__init__(parent)
     self.title("Book Details")

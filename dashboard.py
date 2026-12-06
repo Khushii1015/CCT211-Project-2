@@ -2,11 +2,11 @@ import csv
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 
-CATEGORIES = ["Academic", "Non-academic"]
-# Placeholder genres until get_genres() is ready
-GENRES = ["Fiction", "Computer Science", "Mystery", "Biography"]
+from add_book import (AddBookWindow, BookDetailWindow, CATEGORIES,
+                      DEFAULT_GENRES, show)
+from database import DatabaseModel
 
-# Each column of the table: (column id, heading text, width)
+# Names of the tables columns
 COLUMNS = (
     ("title", "Title", 250),
     ("authors", "Author(s)", 120),
@@ -18,34 +18,17 @@ COLUMNS = (
     ("available", "Available", 70),
 )
 COLUMN_IDS = ("title", "authors", "year", "isbn", "category", "genre",
-              "copies", "available")
-
-# Temporary sample books until the database is ready
-SAMPLE_BOOKS = [
-    {"id": 1, "title": "After the Funeral", "year": 1953,
-     "authors": [{"ol_key": "OL0001A", "name": "Agatha Christie"}],
-     "isbn": "9780000000011", "category": "Non-academic",
-     "genre": "Mystery", "copies": 3, "available": 2},
-    {"id": 2, "title": "Third Girl", "year": 1966,
-     "authors": [{"ol_key": "OL0001A", "name": "Agatha Christie"}],
-     "isbn": "9780000000028", "category": "Non-academic",
-     "genre": "Mystery", "copies": 2, "available": 2},
-    {"id": 3, "title": "Introduction to Algorithms", "year": 2009,
-     "authors": [{"ol_key": "OL0002A", "name": "Thomas H. Cormen"},
-                 {"ol_key": "OL0003A", "name": "Charles E. Leiserson"}],
-     "isbn": "9780000000035", "category": "Academic",
-     "genre": "Computer Science", "copies": 4, "available": 1},
-]
+              "copies", "available")  # ids for the table columns
 
 
-# Returns "1 book" or "3 books"
+# returns "1 book" or "3 books" (singular vs plural)
 def count_text(count):
     if count == 1:
         return "1 book"
     return str(count) + " books"
 
 
-# Joins a book's author names into one string, like "A, B"
+# joins a author names into one string like A, B
 def author_names(book):
     names = []
     for author in book["authors"]:
@@ -53,10 +36,18 @@ def author_names(book):
     return ", ".join(names)
 
 
+def sort_key(value):  # idea is to make vals sortable
+    if value is None:
+        return (1, 0)
+    if isinstance(value, str):
+        return (0, value.lower())
+    return (0, value)
+
+
 class Dashboard:
     """Main catalogue window of the Library Inventory Screener."""
 
-    # Builds the main window
+    # building the main window
     def __init__(self, root):
         self.root = root
         self.root.title("Library Inventory Screener")
@@ -64,15 +55,13 @@ class Dashboard:
         self.root.minsize(960, 500)
         self.root.protocol("WM_DELETE_WINDOW", self.quit_app)
 
-        # Holds every section of the window
+        # Every section of the window
         self.main_frame = ttk.Frame(self.root, padding=10)
         self.main_frame.pack(fill="both", expand=True)
 
-        # Copy of the sample books (stands in for the database for now).
-        # Each book is copied too, so edits never change SAMPLE_BOOKS.
+        # Filled from the database by load_books()
+        self.db = DatabaseModel()
         self.books = []
-        for book in SAMPLE_BOOKS:
-            self.books.append(dict(book))
 
         # Which column the table is sorted by, and in which direction
         self.sort_column = None
@@ -83,6 +72,7 @@ class Dashboard:
             ("Add Book", self.add_book),
             ("Edit", self.edit_book),
             ("Delete", self.delete_book),
+            ("View Details", self.view_details),
         ]
 
         self.build_menu_bar()
@@ -92,17 +82,16 @@ class Dashboard:
         self.build_status_bar()
         self.build_buttons()
         self.build_table()
-        self.reload_books()
+        self.load_books()
 
-    # Books, View and File menus at the top
+    # making the menu at the top that shows the books, view, and file.
     def build_menu_bar(self):
         menu_frame = ttk.Frame(self.main_frame)
         menu_frame.pack(fill="x", pady=(0, 5))
 
         self.add_menu(menu_frame, "Books", self.actions)
         self.add_menu(menu_frame, "View", [
-            ("Refresh", self.reload_books),
-            ("Statistics", self.show_stats),
+            ("Refresh", self.load_books),
         ])
         self.add_menu(menu_frame, "File", [
             ("Export to CSV", self.export_csv),
@@ -148,15 +137,18 @@ class Dashboard:
                      values=["Title", "Author", "ISBN"], state="readonly",
                      width=8).pack(side="left", padx=5)
 
-        filters = [
-            ("Category:", self.category_filter, CATEGORIES),
-            ("Genre:", self.genre_filter, GENRES),
-        ]
-        for label, var, values in filters:
-            ttk.Label(search_frame, text=label).pack(side="left", padx=5)
-            ttk.Combobox(search_frame, textvariable=var,
-                         values=["All"] + values, state="readonly",
-                         width=16).pack(side="left", padx=5)
+        ttk.Label(search_frame, text="Category:").pack(side="left", padx=5)
+        ttk.Combobox(search_frame, textvariable=self.category_filter,
+                     values=["All"] + CATEGORIES, state="readonly",
+                     width=16).pack(side="left", padx=5)
+
+        # Genre values are filled in from the database by load_books()
+        ttk.Label(search_frame, text="Genre:").pack(side="left", padx=5)
+        self.genre_box = ttk.Combobox(search_frame,
+                                      textvariable=self.genre_filter,
+                                      values=["All"], state="readonly",
+                                      width=16)
+        self.genre_box.pack(side="left", padx=5)
 
     # The catalogue table with a scrollbar
     def build_table(self):
@@ -190,7 +182,7 @@ class Dashboard:
         ttk.Label(self.main_frame, textvariable=self.status_text,
                   anchor="w").pack(side="bottom", fill="x", pady=(5, 0))
 
-    # Add, Edit, Delete and View Details buttons under the table
+    # Add, Edit, Delete and View Details buttons at the bottom
     def build_buttons(self):
         button_frame = ttk.Frame(self.main_frame)
         button_frame.pack(side="bottom", fill="x", pady=(10, 0))
@@ -199,9 +191,31 @@ class Dashboard:
             ttk.Button(button_frame, text=text,
                        command=command).pack(side="left", padx=5)
 
-    # Shows the books that match the search (will use get_all_books later)
+    # Reads every book from the database. Call this after anything
+    # changes the database (add, edit, delete)
+    def load_books(self):
+        self.books = self.db.get_all_books()
+
+        # Keep the genre filter in step with the genres in the database
+        genres = self.db.get_genres()
+        self.genre_box["values"] = ["All"] + genres
+        if self.genre_filter.get() not in ["All"] + genres:
+            self.genre_filter.set("All")
+
+        self.apply_sort()
+        self.reload_books()
+
+    # Redraws the table from the books already loaded (used by search/filters)
     def reload_books(self):
         self.refresh_table(self.matching_books())
+
+    # when the user chooses a column, it sorts the self.boks.
+    def apply_sort(self):
+        if self.sort_column is None:
+            return
+        index = COLUMN_IDS.index(self.sort_column)
+        self.books.sort(key=lambda b: sort_key(self.raw_values(b)[index]),
+                        reverse=self.sort_reverse)
 
     # Returns the books that pass the search text and both filters
     def matching_books(self):
@@ -217,7 +231,7 @@ class Dashboard:
             elif field == "Author":
                 value = author_names(book)
             else:
-                value = book["isbn"]
+                value = book["isbn"] or ""
 
             if text not in str(value).lower():
                 continue
@@ -237,11 +251,17 @@ class Dashboard:
                              values=self.book_values(book))
         self.status_text.set(count_text(len(books)))
 
-    # The values for one row, in the same order as the columns
-    def book_values(self, book):
+    def raw_values(self, book):
         return (book["title"], author_names(book), book["year"],
                 book["isbn"], book["category"], book["genre"],
                 book["copies"], book["available"])
+
+    # The values shown in a row (missing values show as blank, not "None")
+    def book_values(self, book):
+        values = []
+        for value in self.raw_values(book):
+            values.append(show(value))
+        return tuple(values)
 
     # Sorts by the clicked column. Clicking it again reverses the order.
     def sort_by(self, col_id):
@@ -251,10 +271,7 @@ class Dashboard:
             self.sort_column = col_id
             self.sort_reverse = False
 
-        index = COLUMN_IDS.index(col_id)
-        self.books = sorted(self.books,
-                            key=lambda b: self.book_values(b)[index],
-                            reverse=self.sort_reverse)
+        self.apply_sort()
         self.reload_books()
 
     # Resets the search box and filters, then shows every book
@@ -284,9 +301,9 @@ class Dashboard:
             if book["id"] == book_id:
                 return book
 
-    # Placeholder until the Add Book window is ready
+    # Opens the Add Book window
     def add_book(self):
-        messagebox.showinfo("Add Book", "The Add Book window is coming.")
+        self.add_window = AddBookWindow(self.root, self.db, self.load_books)
 
     # Opens the Edit window for the selected book
     def edit_book(self):
@@ -295,8 +312,8 @@ class Dashboard:
             return
         book = self.find_book(book_id)
         # Saved on self so the window's variables don't get deleted
-        self.edit_window = EditBookWindow(self.root, book,
-                                          self.reload_books)
+        self.edit_window = EditBookWindow(self.root, self.db, book,
+                                          self.load_books)
 
     # Asks first, then removes the selected book
     def delete_book(self):
@@ -305,20 +322,16 @@ class Dashboard:
             return
         book = self.find_book(book_id)
         if messagebox.askyesno("Delete", "Delete '" + book["title"] + "'?"):
-            self.books.remove(book)
-            self.reload_books()
+            self.db.delete_book(book_id)
+            self.load_books()
 
-    # Placeholder until the Book Details window is ready
+       # Opens the Book Details window for the selected book
     def view_details(self):
         book_id = self.get_selected_id()
         if book_id is None:
             return
-        messagebox.showinfo("View Details", "View book " + str(book_id))
-
-    # Placeholder until the statistics window is ready
-    def show_stats(self):
-        messagebox.showinfo("Statistics",
-                            "The statistics window is coming.")
+        self.details_window = BookDetailWindow(self.root,
+                                               self.find_book(book_id))
 
     # Saves every book to a CSV file
     def export_csv(self):
@@ -351,7 +364,8 @@ class EditBookWindow:
     """Window for editing the library details of one book."""
 
     # Builds the edit window
-    def __init__(self, parent, book, on_save):
+    def __init__(self, parent, db, book, on_save):
+        self.db = db
         self.book = book
         self.on_save = on_save
 
@@ -408,7 +422,7 @@ class EditBookWindow:
         # Category and Genre are dropdowns
         dropdowns = [
             ("Category:", self.category_var, CATEGORIES),
-            ("Genre:", self.genre_var, GENRES),
+            ("Genre:", self.genre_var, DEFAULT_GENRES),
         ]
         row = 0
         for label, var, values in dropdowns:
@@ -443,29 +457,16 @@ class EditBookWindow:
         ttk.Button(frame, text="Save",
                    command=self.save).pack(side="right", padx=5)
 
-    # Returns an error message, or None if everything is valid
-    def validate(self):
-        try:
-            copies = int(self.copies_var.get())
-            available = int(self.available_var.get())
-        except ValueError:
-            return "Copies and Available must be whole numbers."
-        if copies < 0:
-            return "Copies can't be negative."
-        if available < 0 or available > copies:
-            return "Available must be between 0 and the number of copies."
-        return None
-
     # Checks the input, updates the book, refreshes the table and closes
     def save(self, event=None):
-        error = self.validate()
-        if error:
-            messagebox.showerror("Invalid input", error, parent=self.window)
+        try:
+            self.db.update_book(self.book["id"], self.copies_var.get(),
+                                self.available_var.get(),
+                                self.category_var.get(),
+                                self.genre_var.get())
+        except ValueError as error:
+            messagebox.showerror("Invalid input", str(error),
+                                 parent=self.window)
             return
-        # These lines will become update_book() later
-        self.book["category"] = self.category_var.get()
-        self.book["genre"] = self.genre_var.get()
-        self.book["copies"] = int(self.copies_var.get())
-        self.book["available"] = int(self.available_var.get())
         self.on_save()
         self.window.destroy()
