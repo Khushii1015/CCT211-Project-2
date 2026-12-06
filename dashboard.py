@@ -325,7 +325,7 @@ class Dashboard:
             self.db.delete_book(book_id)
             self.load_books()
 
-       # Opens the Book Details window for the selected book
+    # Opens the Book Details window for the selected book
     def view_details(self):
         book_id = self.get_selected_id()
         if book_id is None:
