@@ -1,7 +1,7 @@
 import sqlite3
 import os
 
-from .validators import validate_book, validate_book_update
+from validators import validate_book, validate_book_update
 
 
 class DatabaseModel:
@@ -73,10 +73,6 @@ class DatabaseModel:
           author_name TEXT NOT NULL COLLATE NOCASE
       );
     
-      CREATE TABLE IF NOT EXISTS subjects (
-          subject_id INTEGER PRIMARY KEY AUTOINCREMENT,
-          subject_name TEXT NOT NULL UNIQUE COLLATE NOCASE
-      );
 
       CREATE TABLE IF NOT EXISTS books (
           id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -114,18 +110,6 @@ class DatabaseModel:
               REFERENCES authors(author_id)
       );
 
-        CREATE TABLE IF NOT EXISTS book_subjects (
-          book_id INTEGER NOT NULL, 
-          subject_id INTEGER NOT NULL,
-
-          PRIMARY KEY(book_id, subject_id),
-
-          FOREIGN KEY(book_id)
-              REFERENCES books(id) ON DELETE CASCADE, 
-          
-          FOREIGN KEY(subject_id)
-              REFERENCES subjects(subject_id)
-      );
 
       """)
 
@@ -198,23 +182,6 @@ class DatabaseModel:
 
         return cursor.lastrowid
       
-  # Finds a book subject or instead adds it if it's necessary
-  def _get_subject_id(self, subject):
-
-        result=self.conn.execute("""
-            SELECT subject_id FROM subjects
-            WHERE subject_name=?
-        """, (subject,)).fetchone()
-
-        if result is not None:
-            return result["subject_id"]
-
-        cursor=self.conn.execute("""
-            INSERT INTO subjects(subject_name)
-            VALUES(?)
-        """, (subject,))
-
-        return cursor.lastrowid
 
   # Adds a new book
   def add_book(self, book):
@@ -275,15 +242,6 @@ class DatabaseModel:
                 VALUES(?, ?)
             """, (book_id, author_id))
 
-        # Connects the book to its subjects
-        for subject in book["subjects"]:
-
-            subject_id=self._get_subject_id(subject)
-
-            self.conn.execute("""
-                INSERT INTO book_subjects(book_id, subject_id)
-                VALUES(?, ?)
-            """, (book_id, subject_id))
         # Saving all the changes
         self.conn.commit()
 
@@ -357,26 +315,6 @@ class DatabaseModel:
 
         for author in authors:
             book["authors"].append(dict(author))
-
-        # Fetches the subjects of the book from the database 
-        cursor.execute("""
-            SELECT subjects.subject_name
-
-            FROM subjects
-
-            JOIN book_subjects
-                ON subjects.subject_id=book_subjects.subject_id
-
-            WHERE book_subjects.book_id=?
-
-            ORDER BY subjects.subject_name
-
-        """, (book_id,))
-        subjects=cursor.fetchall()
-        book["subjects"]=[]
-
-        for subject in subjects:
-          book["subjects"].append(subject["subject_name"])
 
         return book
 
