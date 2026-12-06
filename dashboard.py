@@ -193,7 +193,7 @@ class Dashboard:
 
         # Keep the genre filter in step with the genres in the database
         genres = self.db.get_genres()
-        self.genre_bx["values"] = ["All"] + genres
+        self.genre_box["values"] = ["All"] + genres
         if self.genre_filter.get() not in ["All"] + genres:
             self.genre_filter.set("All")
 
@@ -206,7 +206,7 @@ class Dashboard:
 
     # when the user chooses a column, it sorts the self.boks.
     def apply_sort(self):
-        if self.sort_column is none:
+        if self.sort_column is None:
             return
         index = COLUMN_IDS.index(self.sort_column)
         self.books.sort(key=lambda b: sort_key(self.raw_values(b)[index]),
