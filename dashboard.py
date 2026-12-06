@@ -2,9 +2,8 @@ import csv
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 
-CATEGORIES = ["Academic", "Non-academic"]
-# Placeholder genres until get_genres() is ready
-GENRES = ["Fiction", "Computer Science", "Mystery", "Biography"]
+from add_book import AddBookWindow, BookDetailWindow, CATEGORIES, DEFAULT_GENRES, show
+from database import DatabaseModel
 
 # Each column of the table: (column id, heading text, width)
 COLUMNS = (
@@ -19,23 +18,6 @@ COLUMNS = (
 )
 COLUMN_IDS = ("title", "authors", "year", "isbn", "category", "genre",
               "copies", "available")
-
-# Temporary sample books until the database is ready
-SAMPLE_BOOKS = [
-    {"id": 1, "title": "After the Funeral", "year": 1953,
-     "authors": [{"ol_key": "OL0001A", "name": "Agatha Christie"}],
-     "isbn": "9780000000011", "category": "Non-academic",
-     "genre": "Mystery", "copies": 3, "available": 2},
-    {"id": 2, "title": "Third Girl", "year": 1966,
-     "authors": [{"ol_key": "OL0001A", "name": "Agatha Christie"}],
-     "isbn": "9780000000028", "category": "Non-academic",
-     "genre": "Mystery", "copies": 2, "available": 2},
-    {"id": 3, "title": "Introduction to Algorithms", "year": 2009,
-     "authors": [{"ol_key": "OL0002A", "name": "Thomas H. Cormen"},
-                 {"ol_key": "OL0003A", "name": "Charles E. Leiserson"}],
-     "isbn": "9780000000035", "category": "Academic",
-     "genre": "Computer Science", "copies": 4, "available": 1},
-]
 
 
 # Returns "1 book" or "3 books"
@@ -52,6 +34,12 @@ def author_names(book):
         names.append(author["name"])
     return ", ".join(names)
 
+def sort_key(value): #idea is to make vals sortable
+    if value is None:
+        return (1, 0)
+    if isinstance(value, str):
+        return (0, value.lower())
+    return (0, value)
 
 class Dashboard:
     """Main catalogue window of the Library Inventory Screener."""
