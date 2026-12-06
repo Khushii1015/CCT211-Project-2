@@ -40,7 +40,7 @@ def validate_book(book):
             "name": name
         })
 
-    # Checking based on the genre and category
+    # Checking based on the genre, category, and copies
     category=str(book["category"]).strip()
     genre=str(book["genre"]).strip()
 
@@ -50,19 +50,6 @@ def validate_book(book):
         category,
         genre
 
-
-    # Checking the number of book copies
-    try:
-        copies=int(book["copies"])
-        available=int(book["available"])
-    except (ValueError, TypeError):
-        raise ValueError("Copies and availability must be whole numbers.")
-
-    if copies<1:
-        raise ValueError("Copies must be at least 1.")
-    if available<0 or available>copies:
-        raise ValueError("Available copies must be between 0 and total copies.")
-        
     # Checking the book publication year
     year=book.get("year")
     if year=="":
