@@ -5,28 +5,37 @@ import json
 def search_books(search_field, search_text):
     if search_text.strip() == "":
        return[]
-    search_text = urllib.parse.quote_plus(search_text)
+    
+    query = urllib.parse.urlencode({search_field: search_text})
+    url = "https://openlibrary.org/search.json"+ query
+    
+    with urllib.request.urlopen(url, timeout=10) as response:
+        data = json.load(response)
 
-    url = "https://openlibrary.org/search.json"
-    url = url + "?" + search_field + "=" + search_text
-
-    try:
-         with urllib.request.urlopen(url, timeout=10) as response:
-             data = json.load(response)
-
-         return data["docs"]
-    except OSError:
-        raise
+    return data["docs"]
+    
 def get_book_details(book):
-   details = {
-      "title": book.get("title", ""),
-      "authors": book.get("author_name", []),
-      "author_ids": book.get("author_key", []),
-      "year": book.get("first_publish_year", None),
-      "cover_id": book.get("cover_i", None),
-      "book_id": book.get("key", "")
-   }
-   return details 
+    authors = []
+    names = book.get("author_name", [])
+    keys = book.get("author_key", [])
+    for i, name in enumerate(names):
+        key = None 
+        if i < len(keys):
+            key = keys [i]
+        authors.append({"ol_key": key, "name": name})
+    isbns = book.get("isbn", [])
+    isbn = None
+    if isbns:
+        isbn = isbns[0]
+    details = {
+       "title": book.get("title", ""),
+       "year": book.get("first_publish_year"),
+       "isbn": isbn,
+       "cover_id": book.get("cover_i"),
+       "ol_work_key": book.get("key", ""),
+       "authors": authors 
+    }
+    return details 
 
 def get_cover_url(cover_id):
     if cover_id is None:
