@@ -5,7 +5,7 @@ from tkinter import filedialog, messagebox, ttk
 from add_book import AddBookWindow, BookDetailWindow, CATEGORIES, DEFAULT_GENRES, show
 from database import DatabaseModel
 
-# Each column of the table: (column id, heading text, width)
+# Names of the tables columns
 COLUMNS = (
     ("title", "Title", 250),
     ("authors", "Author(s)", 120),
@@ -17,17 +17,17 @@ COLUMNS = (
     ("available", "Available", 70),
 )
 COLUMN_IDS = ("title", "authors", "year", "isbn", "category", "genre",
-              "copies", "available")
+              "copies", "available") #ids for the tsble columns
 
 
-# Returns "1 book" or "3 books"
+#returns "1 book" or "3 books" (singular vs plural)
 def count_text(count):
     if count == 1:
         return "1 book"
     return str(count) + " books"
 
 
-# Joins a book's author names into one string, like "A, B"
+# joins a author names into one string like A, B
 def author_names(book):
     names = []
     for author in book["authors"]:
@@ -44,7 +44,7 @@ def sort_key(value): #idea is to make vals sortable
 class Dashboard:
     """Main catalogue window of the Library Inventory Screener."""
 
-    # Builds the main window
+    # building the main window
     def __init__(self, root):
         self.root = root
         self.root.title("Library Inventory Screener")
@@ -52,7 +52,7 @@ class Dashboard:
         self.root.minsize(960, 500)
         self.root.protocol("WM_DELETE_WINDOW", self.quit_app)
 
-        # Holds every section of the window
+        # Every section of the window
         self.main_frame = ttk.Frame(self.root, padding=10)
         self.main_frame.pack(fill="both", expand=True)
 
@@ -68,6 +68,7 @@ class Dashboard:
             ("Add Book", self.add_book),
             ("Edit", self.edit_book),
             ("Delete", self.delete_book),
+            ("View Details", self.view_details),
         ]
 
         self.build_menu_bar()
@@ -76,8 +77,8 @@ class Dashboard:
         # and buttons before the table so they stay visible
         self.build_status_bar()
         self.build_buttons()
-        self.build_table()
-        self.reload_books()
+       self.build_table()
+        self.load_books()
 
     # Books, View and File menus at the top
     def build_menu_bar(self):
