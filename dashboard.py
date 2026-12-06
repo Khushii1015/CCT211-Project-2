@@ -317,15 +317,16 @@ class Dashboard:
             return
         book = self.find_book(book_id)
         if messagebox.askyesno("Delete", "Delete '" + book["title"] + "'?"):
-            self.books.remove(book)
-            self.reload_books()
+            self.db.delete_book(book_id)
+            self.load_books()
 
     # Placeholder until the Book Details window is ready
     def view_details(self):
         book_id = self.get_selected_id()
         if book_id is None:
             return
-        messagebox.showinfo("View Details", "View book " + str(book_id))
+        self.details_window = BookDetailWindow(self.root,
+                                               self.find_book(book_id))
 
     # Placeholder until the statistics window is ready
     def show_stats(self):
