@@ -1,6 +1,6 @@
 import tkinter as tk
 
-from library.gui.dashboard import Dashboard
+from dashboard import Dashboard
 
 
 def main():  # start the app
