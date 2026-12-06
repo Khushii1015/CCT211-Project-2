@@ -296,9 +296,9 @@ class Dashboard:
             if book["id"] == book_id:
                 return book
 
-    # Placeholder until the Add Book window is ready
+   # opens the Addd Book Window
     def add_book(self):
-        messagebox.showinfo("Add Book", "The Add Book window is coming.")
+        self.add_window = AddBookWindow(self.root, self.db, self.load_books)
 
     # Opens the Edit window for the selected book
     def edit_book(self):
