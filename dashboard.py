@@ -307,8 +307,8 @@ class Dashboard:
             return
         book = self.find_book(book_id)
         # Saved on self so the window's variables don't get deleted
-        self.edit_window = EditBookWindow(self.root, book,
-                                          self.reload_books)
+        self.edit_window = EditBookWindow(self.root, self.db, book,
+                                          self.load_books)
 
     # Asks first, then removes the selected book
     def delete_book(self):
