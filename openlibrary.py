@@ -1,6 +1,7 @@
-import urllib.request 
-import urllib.parse 
+import urllib.request
+import urllib.parse
 import json
+
 
 def search_books(search_field, search_text):
     if search_text.strip() == "":
@@ -13,29 +14,31 @@ def search_books(search_field, search_text):
         data = json.load(response)
 
     return data["docs"]
-    
+
+
 def get_book_details(book):
     authors = []
     names = book.get("author_name", [])
     keys = book.get("author_key", [])
     for i, name in enumerate(names):
-        key = None 
+        key = None
         if i < len(keys):
-            key = keys [i]
+            key = keys[i]
         authors.append({"ol_key": key, "name": name})
     isbns = book.get("isbn", [])
     isbn = None
     if isbns:
         isbn = isbns[0]
     details = {
-       "title": book.get("title", ""),
-       "year": book.get("first_publish_year"),
-       "isbn": isbn,
-       "cover_id": book.get("cover_i"),
-       "ol_work_key": book.get("key", ""),
-       "authors": authors 
+        "title": book.get("title", ""),
+        "year": book.get("first_publish_year"),
+        "isbn": isbn,
+        "cover_id": book.get("cover_i"),
+        "ol_work_key": book.get("key", ""),
+        "authors": authors
     }
-    return details 
+    return details
+
 
 def get_cover_url(cover_id):
     if cover_id is None:
