@@ -92,7 +92,6 @@ class Dashboard:
         self.add_menu(menu_frame, "Books", self.actions)
         self.add_menu(menu_frame, "View", [
             ("Refresh", self.load_books),
-            ("Statistics", self.show_stats),
         ])
         self.add_menu(menu_frame, "File", [
             ("Export to CSV", self.export_csv),
@@ -334,10 +333,6 @@ class Dashboard:
         self.details_window = BookDetailWindow(self.root,
                                                self.find_book(book_id))
 
-    # Placeholder until the statistics window is ready
-    def show_stats(self):
-        messagebox.showinfo("Statistics",
-                            "The statistics window is coming.")
 
     # Saves every book to a CSV file
     def export_csv(self):
