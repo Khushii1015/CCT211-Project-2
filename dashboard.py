@@ -56,11 +56,8 @@ class Dashboard:
         self.main_frame = ttk.Frame(self.root, padding=10)
         self.main_frame.pack(fill="both", expand=True)
 
-        # Copy of the sample books (stands in for the database for now).
-        # Each book is copied too, so edits never change SAMPLE_BOOKS.
+       # Filled from the database by load_books()
         self.books = []
-        for book in SAMPLE_BOOKS:
-            self.books.append(dict(book))
 
         # Which column the table is sorted by, and in which direction
         self.sort_column = None
