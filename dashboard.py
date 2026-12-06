@@ -266,10 +266,7 @@ class Dashboard:
             self.sort_column = col_id
             self.sort_reverse = False
 
-        index = COLUMN_IDS.index(col_id)
-        self.books = sorted(self.books,
-                            key=lambda b: self.book_values(b)[index],
-                            reverse=self.sort_reverse)
+        self.apply_sort()
         self.reload_books()
 
     # Resets the search box and filters, then shows every book
