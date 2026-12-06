@@ -226,7 +226,7 @@ class Dashboard:
             elif field == "Author":
                 value = author_names(book)
             else:
-                value = book["isbn"]
+                value = book["isbn"] or ""
 
             if text not in str(value).lower():
                 continue
