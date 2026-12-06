@@ -178,7 +178,7 @@ class Dashboard:
         ttk.Label(self.main_frame, textvariable=self.status_text,
                   anchor="w").pack(side="bottom", fill="x", pady=(5, 0))
 
-    # Add, Edit, Delete and View Details buttons under the table
+    # Add, Edit, Delete and View Details buttons at the bottom
     def build_buttons(self):
         button_frame = ttk.Frame(self.main_frame)
         button_frame.pack(side="bottom", fill="x", pady=(10, 0))
@@ -187,9 +187,30 @@ class Dashboard:
             ttk.Button(button_frame, text=text,
                        command=command).pack(side="left", padx=5)
 
-    # Shows the books that match the search (will use get_all_books later)
+    # Reads every book from the database and call this after anything changes the database (add, edit, delete)
+    def load_books(self):
+        self.books = self.db.get_all_books()
+
+        # Keep the genre filter in step with the genres in the database
+        genres = self.db.get_genres()
+        self.genre_bx["values"] = ["All"] + genres
+        if self.genre_filter.get() not in ["All"] + genres:
+            self.genre_filter.set("All")
+
+        self.apply_sort()
+        self.reload_books()
+
+    # Redraws the table from the books already loaded (used by search/filters)
     def reload_books(self):
         self.refresh_table(self.matching_books())
+
+    # when the user chooses a column, it sorts the self.boks.
+    def apply_sort(self):
+        if self.sort_column is none:
+            return
+        index = COLUMN_IDS.index(self.sort_column)
+        self.books.sort(key=lambda b: sort_key(self.raw_values(b)[index]),
+                        reverse=self.sort_reverse)
 
     # Returns the books that pass the search text and both filters
     def matching_books(self):
