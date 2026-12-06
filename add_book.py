@@ -2,10 +2,15 @@ import tkinter as tk
 from tkinter import ttk
 from tkinter import messagebox 
 from openlibrary import search_books, get_book_details, get_cover_url 
+import urlib.request
+import io
+from PIL import Image, ImageTk 
 
 class AddBookWindow(tk.Toplevel):
-  def __init__(self, parent):
+  def __init__(self, parent, db, on_save):
     super().__init__(parent)
+    self.db = db
+    self.on_save = on_save
     self.title("Add Book")
     self.results = []
     self.selected_book = {}
@@ -16,7 +21,10 @@ class AddBookWindow(tk.Toplevel):
     self.book_title = tk.StringVar()
     self.book_authors = tk.StringVar()
     self.book_year = tk.StringVar()
-    self.book_cover = tk.StringVar()
+    self.category = tk.StringVar()
+    self.genre = tk.StringVar()
+    self.copies = tk.StringVar()
+    self.available = tk.StringVar()
 
     self.create_widgets()
 
@@ -50,17 +58,37 @@ class AddBookWindow(tk.Toplevel):
     details_frame = tk.Frame(self)
     details_frame.pack(padx=10, pady=10)
 
-    fields = [ ("Title", self.book_title), ("Author", self.book_authors), ("First publication year", self.book_year),("Cover URL", self.book_cover)]
+    fields = [ ("Title", self.book_title), ("Author", self.book_authors), ("First publication year", self.book_year)]
     for row, field in enumerate(fields):
       tk.Label(details_frame, text=field[0]).grid(row=row, column=0, sticky="w", padx=5)
       tk.Label(details_frame, textvariable=field[1]).grid(row=row, column=1, sticky="w")
+    inventory_frame = tk.Frame(self)
+    inventory_frame.pack(padx=10, pady=10)
+    tk.Label(inventory_frame, text="Category").grid(row=0, column=0)
+    ttk.Combobox(
+        inventory_frame,
+        textvariable=self.category,
+        values=["Academic", "Non-academic],
+        state="readonly").grid(row=0, column=1)
+    tk.Label(inventory_frame, text="Genre").grid(row=1, column=0)
+    ttk.Combobox(
+        inventory_frame,
+        textvariable=self.genre,
+        values=["Fiction", "Computer Science", "Mystery", "Biography"],
+        state="readonly").grid(row=1, column=1)
+    tk.Label(inventory_frame, text="Copies").grid(row=2, column=0)
+    tk.Entry(inventory_frame, textvariable=self.copies).grid(row=2, column=1)
+
+    tk.Label(inventory_frame, text="Available").grid(row=3, column=0)
+    tk.Entry(inventory_frame, textvariable=self.available).grid(row=3, column=1)
+
+    tk.Button(self, text="Add to Library", command=self.save_book).pack(pady=10)
     tk.Button(self, text="Close", command=self.destroy).pack(pady=10)
   def clear_details(self):
     self.selected_book = {}
     self.book_title.set("")
     self.book_authors.set("")
     self.book_year.set("")
-    self.book_cover.set("")
 
   def search(self):
     query = self.search_text.get()
@@ -81,7 +109,7 @@ class AddBookWindow(tk.Toplevel):
       messagebox.showinfo("Search results", "No matching books found.")
       return 
     for row, book in enumerate(self.results):
-      author = ", ".join(book["authors"])
+      author = ", ".join([a["name"] for a in book["authors]])
       year = book["year"]
       if year is None:
         year = ""
@@ -95,9 +123,65 @@ class AddBookWindow(tk.Toplevel):
     book = self.results[int(selected[0])]
     self.selected_book = book 
     self.book_title.set(book["title"])
-    self.book_authors.set(", ".join(book["authors"]))
+    self.book_authors.set(", ".join([a["name"] for a in book["authors"]]))
     if book["year"] is None:
       self.book_year.set("")
     else:
       self.book_year.set(str(book["year"]))
-    self.book_cover.set(get_cover_url(book["cover_id"]))
+
+  def save_book(self):
+    if not self.selected_book:
+      messagebox.showwarning("Add Book", "Please select a book.")
+      return
+
+    try:
+      book = self.selected_book
+      book["category"] = self.category.get()
+      book["genre"] = self.genre.get()
+      book["copies"] = int(self.copies.get())
+      book["available"] = int(self.available.get())
+
+      self.db.add_book(book)
+    except ValueError:
+      messagebox.showerror("Add Book", "Please enter valid book details.")
+      return
+
+    self.on_save()
+    self.destroy()
+
+    class BookDetailWindow(tk.Toplevel):
+  def __init__(self, parent, book):
+    super().__init__(parent)
+    self.title("Book Details")
+    self.book = book
+    self.create_widgets()
+
+  def create_widgets(self):
+    book = self.book
+    authors = ", ".join([a["name"] for a in book["authors"]])
+
+    fields = [
+      ("Title", book["title"]),
+      ("Author", authors),
+      ("Year", book["year"]),
+      ("ISBN", book.get("isbn")),
+      ("Category", book.get("category")),
+      ("Genre", book.get("genre")),
+      ("Copies", book.get("copies")),
+      ("Available", book.get("available"))]
+
+    for row, field in enumerate(fields):
+      tk.Label(self, text=field[0]).grid(row=row, column=0)
+      tk.Label(self, text=field[1]).grid(row=row, column=1)
+    if book.get("cover_id"):
+      try:
+        url = get_cover_url(book["cover_id"])
+        with urllib.request.urlopen(url, timeout=10) as response:
+          image = Image.open(io.BytesIO(response.read()))
+        image.thumbnail((150, 220))
+        self.cover = ImageTk.PhotoImage(image)
+        tk.Label(self, image=self.cover).grid(row=8, column=1)
+      except OSError:
+        tk.Label(self, text="Cover unavailable").grid(row=8, column=1)
+
+    tk.Button(self, text="Close", command=self.destroy).grid(row=9, column=1)
