@@ -1,7 +1,7 @@
 import tkinter as tk 
 from tkinter import ttk
 from tkinter import messagebox 
-from library.openlibrary import search_books, get_book_details, get_cover_url 
+from openlibrary import search_books, get_book_details, get_cover_url 
 
 class AddBookWindow(tk.Toplevel):
   def __init__(self, parent):
@@ -71,7 +71,11 @@ class AddBookWindow(tk.Toplevel):
     if not query:
       messagebox.showwarning("Search", "Enter a title or author.")
       return
-    books = search_books(self.search_field.get(), query)
+    try:
+      books = search_books(self.search_field.get(), query)
+    except OSError:
+      messagebox.showerror("Search Failed", "Could not Reach Open Library")
+      return
     self.results = [get_book_details(book) for book in books]
     if not self.results:
       messagebox.showinfo("Search results", "No matching books found.")
