@@ -3,7 +3,8 @@ import tkinter as tk
 from dashboard import Dashboard
 
 
-def main():  # start the app
+# Starts the app
+def main():
     root = tk.Tk()
     Dashboard(root)
     root.mainloop()
