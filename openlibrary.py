@@ -7,7 +7,7 @@ def search_books(search_field, search_text):
         return []
 
     query = urllib.parse.urlencode({search_field: search_text})
-url = "https://openlibrary.org/search.json?" + query
+    url = "https://openlibrary.org/search.json?" + query
 
     with urllib.request.urlopen(url, timeout=10) as response:
         data = json.load(response)
