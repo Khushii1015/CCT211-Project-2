@@ -31,9 +31,9 @@ def validate_book(book):
         if not name:
             raise ValueError("Every author must have a name.")
 
-        ol_key=author.get("ol_key")
-        if ol_key:
-            ol_key=str(ol_key).strip()
+        ol_key=str(author.get("ol_key")or "").strip()
+        if not ol_key:
+            ol_key=None 
 
         clean_authors.append({
             "ol_key": ol_key,
@@ -44,11 +44,12 @@ def validate_book(book):
     category=str(book["category"]).strip()
     genre=str(book["genre"]).strip()
 
-    copies, available, category, genre=validate_book_update
+    copies, available, category, genre=(validate_book_update
         book["copies"],
         book["available"],
         category,
         genre
+    )
 
     # Checking the book publication year
     year=book.get("year")
