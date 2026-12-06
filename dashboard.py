@@ -246,11 +246,17 @@ class Dashboard:
                              values=self.book_values(book))
         self.status_text.set(count_text(len(books)))
 
-    # The values for one row, in the same order as the columns
-    def book_values(self, book):
+    def raw_values(self, book):
         return (book["title"], author_names(book), book["year"],
                 book["isbn"], book["category"], book["genre"],
                 book["copies"], book["available"])
+
+    # The values shown in a row (missing values show as blank, not "None")
+    def book_values(self, book):
+        values = []
+        for value in self.raw_values(book):
+            values.append(show(value))
+        return tuple(values)
 
     # Sorts by the clicked column. Clicking it again reverses the order.
     def sort_by(self, col_id):
