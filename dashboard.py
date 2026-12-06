@@ -337,8 +337,6 @@ class EditBookWindow:
         self.genre_var = tk.StringVar(value=self.book["genre"])
         self.copies_var = tk.StringVar(value=str(self.book["copies"]))
         self.available_var = tk.StringVar(value=str(self.book["available"]))
-        self.shelf_var = tk.StringVar(
-            value=self.book.get("shelf_location", ""))
 
         # (label, variable, dropdown values or None for a text box)
         fields = [
@@ -346,7 +344,6 @@ class EditBookWindow:
             ("Genre:", self.genre_var, GENRES),
             ("Copies:", self.copies_var, None),
             ("Available:", self.available_var, None),
-            ("Shelf location:", self.shelf_var, None),
         ]
         for row, (label, var, values) in enumerate(fields):
             ttk.Label(frame, text=label).grid(
@@ -390,6 +387,5 @@ class EditBookWindow:
         self.book["genre"] = self.genre_var.get()
         self.book["copies"] = int(self.copies_var.get())
         self.book["available"] = int(self.available_var.get())
-        self.book["shelf_location"] = self.shelf_var.get().strip()
         self.on_save()
         self.window.destroy()
