@@ -170,8 +170,24 @@ class Dashboard:
             ttk.Button(button_frame, text=text,
                        command=command).pack(side="left", padx=5)
 
-    def reload_books(self):  # will use get_all_books() later
-        self.refresh_table(self.books)
+    def reload_books(self):  # show the books that match the search
+        self.refresh_table(self.matching_books())
+
+    def matching_books(self):  # books that pass the search and filters
+        text = self.search_text.get().strip().lower()
+        fields = {"Title": "title", "Author": "authors", "ISBN": "isbn"}
+        index = COLUMN_IDS.index(fields[self.search_field.get()])
+        category = self.category_filter.get()
+        genre = self.genre_filter.get()
+
+        results = []
+        for book in self.books:
+            value = str(self.book_values(book)[index]).lower()
+            if (text in value
+                    and (category == "All" or category == book["category"])
+                    and (genre == "All" or genre == book["genre"])):
+                results.append(book)
+        return results
 
     def refresh_table(self, books):  # reload rows from a book list
         self.tree.delete(*self.tree.get_children())
@@ -201,12 +217,10 @@ class Dashboard:
         self.search_field.set("Title")
         self.category_filter.set("All")
         self.genre_filter.set("All")
+        self.reload_books()
 
-    def search(self, event=None):  # print inputs for now
-        print("Search:", self.search_text.get())
-        print("Field:", self.search_field.get())
-        print("Category:", self.category_filter.get())
-        print("Genre:", self.genre_filter.get())
+    def search(self, event=None):  # show only the matching books
+        self.reload_books()
 
     def get_selected_id(self):  # selected book id, or None
         selected = self.tree.selection()
